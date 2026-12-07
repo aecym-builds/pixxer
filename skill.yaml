@@ -1,0 +1,5 @@
+name: pixxer
+title: Pixxer — Creative Design & Motion Engine
+description: Pinterest-level graphic design (Brutalist and Editorial styles, font hierarchy, moodboards), method.ac design principles (Bezier, kerning, color matching), ASCII art generation, motion and easing, and Alight Motion XML integration — for Aseem's Pinterest pins, wallpapers, posters and reel visuals.
+category: Design
+include_in_prompt: true
