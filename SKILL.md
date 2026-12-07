@@ -1,6 +1,6 @@
 # Pixxer
 
-Creative Design & Motion Engine for Aseem — Pinterest-level graphic design, method.ac design principles, ASCII art, and Alight Motion XML. Built Dec 7, 2026 from Doom's Creative Design training (first prompt, 4 levels, Dec 6–7; second email, 4 missing modules, Dec 7). Aseem ordered this skill explicitly on Dec 7, 11:12 IST.
+Creative Design & Motion Engine for Aseem — Pinterest-level graphic design, method.ac design principles, ASCII art, and Alight Motion XML. Built Dec 7, 2026 from Doom's Creative Design training (first prompt, 4 levels, Dec 6–7; second email, 4 missing modules, Dec 7). Aseem ordered this skill explicitly on Dec 7, 11:12 IST. ASCII section deepened Dec 7, 15:46 IST from the ascii-art deep training (merged back in at his order).
 
 Use this skill whenever Aseem asks for a Pinterest pin, wallpaper, poster, reel visual, moodboard, ASCII art, or an Alight Motion preset / XML. Apply its rules directly; do not re-derive them from scratch.
 
@@ -126,32 +126,95 @@ Ramp for the acid: #C8FF00 at stop 500, lighter stops toward #F4FFD6, darker tow
 
 ## 3. ASCII art generation and character density grids
 
-Density is brightness, and the cell is twice as tall as it is wide — get the luminance and the aspect right and the picture draws itself.
+Density is brightness, and the source decides everything. A flat source stays flat whatever the ramp. Prep the image first, pick polarity first, then width, then ramp, then dithering. (Lesson from Dec 7, 2026: the first pixxer moon — 80×24, flat 96×48 source, classic ramp, no dithering — was not good enough. The deep training that fixed it is in `training-log-ascii.md`; the dedicated `ascii-art` skill was merged back into this section.)
 
-### Rules
+### Polarity — decide this before anything else
 
-- Luminance first: a pixel becomes one brightness number before it becomes a character. Perceptual luminance, ITU-R BT.601: L = 0.299·R + 0.587·G + 0.114·B (green counts most, blue least). Naive average (R+G+B)/3 washes contrast out. L is 0 (black) to 255 (white).
-- Mapping: each output cell is a block of source pixels; take its average L and map it to a character by ink density. Index i = round((1 − L/255) × (N−1)) in a ramp sorted light→dark. Dark pixels → dense characters (@, #), bright pixels → space or period.
-- Ramps: Simple 10-char `.:-=+*#%@` (clean, readable in any monospace font — the standard starting point); Dense 70-char `$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/|()1{}[]?-_+~<>i!lI;:,^`'.` (smoother gradients, busier look); Blocks `░▒▓█` (bolder, no encoding risk); Minimal ` .:#@`; Matrix `01`. A space at the end of a custom ramp leaves bright areas blank. Reverse the ramp for light characters on a dark background.
-- Cell sizing / aspect correction: monospace glyphs are ~2× taller than wide (cell height ≈ 2 × width, factor 0.45–0.55, station255 uses ~0.45, asciiartgenerators 0.52). Without correction a 100×100 grid stretches vertically like a funhouse mirror. Rule: rows = cols × 0.5 × (image height / image width). Width controls detail: 40–80 chars for bold/simple output, 120–200 for detailed portraits. vuiz.net allows 20–240 chars, max 500 rows; asciigenerators 16–300.
-- Dithering (because 10–70 glyphs cannot hold 256 grey levels, gradients band): Floyd–Steinberg distributes 100% of the quantisation error to 4 neighbours (7/16 right, 3/16 bottom-left, 5/16 bottom, 1/16 bottom-right) — organic texture, best for photos; Atkinson distributes ~75% (error is lost, so output is higher-contrast, punchier); Ordered / Bayer 2×2 or 4×4 matrix — retro grid pattern, best for a deliberate vintage look. None = direct quantisation, bands. Histogram equalisation first spreads clustered midtones so they do not collapse into one or two glyphs.
-- Edges: a Sobel operator finds sharp transitions and replaces the glyph with a directional one (/, \, `) for extra texture. Braille mode maps 2×4 pixel blocks to one Braille character — 8 dots, ~4× the resolution at the same width, and fixed-width everywhere (Discord, Twitch, Twitter) with no code fence needed.
-- Display: monospace only, fenced code block, no line wrap, no proportional font (a proportional font, collapsed spaces or auto-wrap destroys the picture). For colour: each glyph takes its cell's sampled RGB (inline spans / ANSI); for plain text, monochrome only.
-- Subject: high-contrast subjects with a clear silhouette (logos, faces, animals) convert better than busy scenes. Invert flips the mapping — useful for dark subjects on light backgrounds (line art, diagrams).
+- **Light glyphs on a dark background** (terminal, dark Pinterest pin, Aseem's usual look): bright pixel = DENSE glyph (`@`). Dark pixel = space.
+- **Dark glyphs on light paper**: bright pixel = space. Dark pixel = `@`.
+- Get it backwards and the picture is a negative. Always render the text back to an image on the intended background and check before delivering. `Invert` on generator sites flips this mapping.
+
+### Luminance — weighted, never averaged
+
+- BT.601 (default, SD): L = 0.299·R + 0.587·G + 0.114·B. BT.709 (HD sources): L = 0.2126·R + 0.7152·G + 0.0722·B. Green counts most, blue least.
+- Plain average (R+G+B)/3 washes greens out and crushes blues. L is 0 (black) to 255 (white).
+- Mapping: each output cell is a block of source pixels; take its average L and map it to a character by ink density. In a ramp sorted light→dark, index i = round((1 − L/255) × (N−1)) for dark glyphs on light paper; reverse it for light glyphs on dark — bright pixels take the dense end. Dark pixels → dense characters (@, #), bright pixels → space or period, on the correct polarity.
+
+### Cell sizing / aspect correction
+
+- Monospace glyphs are ~2× taller than wide. Without correction a 100×100 grid stretches vertically like a funhouse mirror. Rule: rows = cols × 0.5 × (image height / image width). Factor 0.45 (station255) to 0.52 (asciiartgenerators) depending on the font; 0.5 is the safe default.
+
+### Width — the detail knob
+
+| Width (cols) | Use for |
+|---|---|
+| 20–40 | Icons, tiny logos |
+| 40–80 | Bold/simple output, logos, silhouettes, retro sprites |
+| 80 | The old default — the floor, not the target. Too low for a photo |
+| 120–160 | Portraits and faces, detailed scenes |
+| 160–200 | Detailed photographs, hero images |
+| 200–240 | Maximum most generators allow; only for very detailed sources |
+
+Rule: find the smallest width where the subject is recognisable, then improve with contrast and a longer ramp — do not just add width. More width = longer lines, more characters, more noise on busy photos.
+
+### Ramps — the tone knob (ordered dark → light)
+
+| Ramp | Characters | Best for |
+|---|---|---|
+| Classic 10 | `@%#*+=-:. ` | Everything. Safe default, bold, readable everywhere |
+| Minimal 5 | `@#:. ` | High-contrast posters, icons |
+| Blocks | `█▓▒░ ` | Solid poster look, retro BBS, logos |
+| Detailed / Bourke 70 | `$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/\|()1{}[]?-_+~<>i!lI;:,"^`'.` | Photos, portraits, smooth gradients. Busy up close |
+| Binary / Matrix | `01` | Hacker / Matrix aesthetic |
+
+Ink coverage for scale: `@` ≈ 35%, `#` ≈ 28%, `*` ≈ 15%, `:` ≈ 5%, space 0%. A glyph in the wrong position makes a bright speck in a shadow or a dark blotch in a highlight. Short ramp = chunky poster, hard steps. Long ramp = smooth shading, more apparent detail, more noise on flat areas. A space at the end of a custom ramp leaves bright areas blank.
+
+### Dithering — what kills banding
+
+256 grey levels crushed into 10–70 steps band on smooth gradients (skies, cheeks, terminator shadows) without it.
+
+| Method | How it works | Look |
+|---|---|---|
+| None | Direct quantisation | Honest hard steps. Good for logos |
+| Floyd–Steinberg | 100% of the error to 4 neighbours: 7/16 right, 3/16 bottom-left, 5/16 below, 1/16 bottom-right | Smoothest, photo-real. Default for photos/portraits |
+| Atkinson | 75% of the error to 6 neighbours, 25% discarded | Punchier, higher local contrast, vintage Mac / retro |
+| Bayer 4×4 | Ordered matrix threshold | Visible retro grid, vintage display feel |
+
+Use Floyd–Steinberg for portraits and photos, Atkinson for retro/arcade, none for logos and thresholded silhouettes. Histogram equalisation first spreads clustered midtones so they do not collapse into one or two glyphs.
+
+### Braille HD — 8× the spatial detail
+
+Unicode Braille Patterns U+2800–U+28FF: each character is a 2×4 dot cell, 256 patterns, 8 picture points per character. At the same width, braille samples 2× as many columns and 4× as many rows as a ramp — 8× the detail. Dot bits: left column top→bottom 1, 2, 3, 7 (0x01, 0x02, 0x04, 0x40); right column 4, 5, 6, 8 (0x08, 0x10, 0x20, 0x80). Code point = `0x2800 + bits`.
+- Best for faces, fine lines, small text inside text. Each dot is on/off only — tone comes from dithering alone, so always use Floyd–Steinberg with braille.
+- It is Unicode, not ASCII: needs a braille-capable font. DejaVu Sans Mono shows tofu boxes; DejaVu Sans renders it. Warn Aseem before delivering braille.
+
+### Colour ASCII — a second channel, not a better ramp
+
+- Per-cell average RGB as ANSI truecolour foreground: `\x1b[38;2;R;G;Bm` + character, or HTML `<span style="color: rgb(R,G,B)">`. The character still carries the brightness; the colour carries the hue. Colour does not rescue a bad luminance map.
+- Half-block mode: glyph `▀`, foreground = upper pixel, background = lower pixel — one terminal cell holds two vertical pixels. Plain-text paste drops the colour and keeps only the characters — say so when delivering.
+
+### Prep the source — do this before converting
+
+1. **Crop tight** on the subject. Background eats columns.
+2. **Auto-levels**: stretch the 1st–99th percentile of luminance to the full 0–255 range. A narrow-range source uses only the middle of the ramp.
+3. **Contrast 1.15–1.3** if it looks muddy; gamma <1 brightens mid-tones, >1 darkens them.
+4. **Sharpen / edge-enhance** (Sobel) for portraits and logos — edges are the first thing a low-res grid loses. A Sobel operator finds sharp transitions and can replace the glyph with a directional one (/, \) for extra texture.
+5. **High-contrast subjects** with a clear silhouette (logos, faces, animals) convert better than busy scenes. If the photo is busy, crop or simplify first. A converter cannot invent detail the source lacks.
 
 ### Generation pipeline
 
 1. Load image (PNG/JPG/WebP/GIF first frame, ≤10 MB). Transparent areas = white.
-2. Choose output width (start 80; 40–80 bold, 120–200 detailed).
-3. Compute rows with the 0.5 aspect factor.
-4. Downsample each cell (box average) → per-cell RGB → BT.601 luminance. Optional: brightness/contrast/gamma, then histogram equalisation.
-5. Optional dithering (Floyd–Steinberg for photos, Bayer for retro).
-6. Map L → ramp index; optional Sobel edge glyphs; optional colour per cell.
-7. Emit as fenced monospace text (TXT) or PNG/SVG/ANSI; check at actual size.
+2. Decide polarity for the intended background first.
+3. Choose output width (start 120 for a photo, 160–200 for a hero; 40–80 bold only).
+4. Compute rows with the 0.5 aspect factor.
+5. Downsample each cell (box average) → per-cell RGB → BT.601 luminance. Optional: auto-levels, brightness/contrast/gamma, then histogram equalisation.
+6. Dither (Floyd–Steinberg for photos, Bayer for retro, none for logos).
+7. Map L → ramp index; optional Sobel edge glyphs; optional colour per cell.
+8. Emit as fenced monospace text (TXT) or PNG/SVG/ANSI; check at actual size — squint test, zoom test, polarity test (see checklist).
 
-### Worked example — sample output for a test image
+### Worked examples
 
-Test image: 96×48 px — a dark disc (radius 16) on a white-to-light-grey vertical gradient. Grid: 48 cols × 12 rows (48 × 0.5 × 48/96), ramp ` .:-=+*#%@`, index = round((1 − L/255) × 9). Reference file: `~/workspace/goals/creative-design-training-for-doom/hidden_files/templates/ascii-sample.txt` (source image `ascii-test-image.png` in the same folder).
+**Old failure (kept as reference):** 96×48 px flat disc on a white-to-light-grey gradient, 48 cols × 12 rows, ramp ` .:-=+*#%@`, no dither. Reference file: `~/workspace/goals/creative-design-training-for-doom/hidden_files/templates/ascii-sample.txt` (source image `ascii-test-image.png` in the same folder). Reading it: the disc edge shows the ramp in order — `. - + * # % @` — which is the whole mapping in one picture. If the disc edge had jumped straight from `.` to `@`, the ramp would be too short or the contrast too high. It failed as a photo because the source was flat and 80 columns was too coarse — the disc was ~30 cells wide, so craters smaller than one cell vanished, and no dithering meant the gradient banded.
 
 ```
                     :-+**+=-.
@@ -166,15 +229,29 @@ Test image: 96×48 px — a dark disc (radius 16) on a white-to-light-grey verti
 ::::::::::::::::::::::::::::::::::::::::::::::::
 ```
 
-Reading the sample: the disc edge shows the ramp in order — `. - + * # % @` — which is the whole mapping in one picture. If the disc edge had jumped straight from `.` to `@`, the ramp would be too short or the contrast too high. Top rows are spaces (white top of the gradient); bottom rows are `.` then `:` as the gradient darkens to 210 grey.
+**The fix — moon:** `ascii-moon-160-bourke-fs.txt` in the templates folder (160×80, Paul Bourke 70-char ramp, Floyd–Steinberg, BT.601, auto-levels, contrast 1.15). Disc, terminator and craters all read; rendered back to an image and verified — correct polarity, no banding. The same moon with no dither bands visibly on the terminator; with classic 10 + Floyd–Steinberg it is bolder and poster-like with less crater detail; braille HD (`ascii-moon-160-braille-fs.txt`) is the sharpest.
+
+**The fix — portrait:** `ascii-portrait-120-bourke-fs.txt` (120×77, Bourke 70 + Floyd–Steinberg, contrast 1.2). Head, hair, eyes, nose, mouth read at a glance. Braille (`ascii-portrait-120-braille-fs.txt`) is the sharpest shape, halftone-like, font-dependent. Classic 10 + no dither is bolder and loses cheek shading. (Sources were generated locally — textured moon, synthetic portrait — no real person's photo is used as a sample.)
+
+**Recipe card:** Portrait/face — 120–160 wide, Bourke 70, Floyd–Steinberg, contrast 1.2. Logo/silhouette — 60–80 wide, blocks or classic, threshold or no dither. Retro/sprite — 60–80 wide, Atkinson, Matrix Green or Amber. Hero photo — 160–200 wide, Bourke 70, Floyd–Steinberg. Finest detail — braille + Floyd–Steinberg, braille-capable font only.
 
 ### Section 3 checklist
 
-- [ ] Luminance by BT.601, never a plain average.
-- [ ] Rows = cols × 0.5 × (height/width); width 40–80 bold, 120–200 detailed.
-- [ ] Ramp chosen and stated (simple 10-char by default); reversed for dark backgrounds.
+- [ ] Polarity right for the background? (Render it back and look — a negative means the ramp is flipped.)
+- [ ] Luminance by BT.601 (BT.709 for HD), never a plain average.
+- [ ] Rows = cols × 0.5 × (height/width); width matched to the subject, not 80 by habit (40–80 bold, 120–160 portraits, 160–200 detailed photos).
+- [ ] Ramp chosen and stated (simple 10-char by default, Bourke 70 for photos, blocks for posters); reversed for dark backgrounds.
+- [ ] Source prepped first: cropped tight, auto-levels, contrast 1.15–1.3.
 - [ ] Dithering chosen on purpose: Floyd–Steinberg for photos, Atkinson for punch, Bayer for retro, none only if banding is wanted.
-- [ ] Output viewed in a monospace fenced block at actual size; high-contrast subject only.
+- [ ] Output viewed in a monospace fenced block at actual size; squint test (subject still reads), zoom test (characters clean, not noise), polarity test.
+- [ ] High-contrast subject only. If braille: warned about font support. If colour: destination supports ANSI/HTML.
+
+### Honest limits
+
+- ASCII is coarse by nature: 120 columns is a 120-pixel-wide picture. Detail smaller than one cell is gone forever.
+- Source quality decides the result. A flat placeholder stays flat; a low-contrast photo stays muddy until contrast/auto-levels are applied.
+- Flat mid-tones + long ramp + Floyd–Steinberg can make visible texture noise on uniform areas — use the classic ramp there.
+- Braille is Unicode, not ASCII, and needs font support. Colour ASCII needs ANSI/HTML support at the destination.
 
 ## 4. Alight Motion XML integration
 
@@ -308,4 +385,4 @@ One timeline = one reel beat — every motion is a declared track with a named e
 - Moodboard: Framekit moodboard guide (framekit.ai).
 - Brutalist / Swiss: Webflow brutalism guide, Agence Wagner guide, Swiss grid references.
 - Alight Motion: alightmotionsapp.org XML guide; real exported Alight Motion XML files (4.0–5.0, Android).
-- Training logs: `~/workspace/goals/creative-design-training-for-doom/hidden_files/training-log.md` and `training-log-2.md`.
+- Training logs: `~/workspace/goals/creative-design-training-for-doom/hidden_files/training-log.md`, `training-log-2.md`, and `training-log-ascii.md` (deep ASCII training; source skill `~/workspace/custom-skills/ascii-art/`).
