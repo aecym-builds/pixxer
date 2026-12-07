@@ -1,12 +1,97 @@
 # Pixxer
 
-Creative Design & Motion Engine for Aseem — Pinterest-level graphic design, method.ac design principles, ASCII art, and Alight Motion XML. Built Dec 7, 2026 from Doom's Creative Design training (first prompt, 4 levels, Dec 6–7; second email, 4 missing modules, Dec 7). Aseem ordered this skill explicitly on Dec 7, 11:12 IST. ASCII section deepened Dec 7, 15:46 IST from the ascii-art deep training (merged back in at his order).
+Creative Design & Motion Engine for Aseem — Pinterest-level graphic design, method.ac design principles, ASCII art, and Alight Motion XML. Built Dec 7, 2026 from Doom's Creative Design training (first prompt, 4 levels, Dec 6–7; second email, 4 missing modules, Dec 7). Aseem ordered this skill explicitly on Dec 7, 11:12 IST. ASCII section deepened Dec 7, 15:46 IST from the ascii-art deep training (merged back in at his order). Source-image-first redo Dec 7, 16:13 IST: the source image is the style unlock, and pixxer chooses the style that suits it — it does not wait to be told one.
 
 Use this skill whenever Aseem asks for a Pinterest pin, wallpaper, poster, reel visual, moodboard, ASCII art, or an Alight Motion preset / XML. Apply its rules directly; do not re-derive them from scratch.
 
 ## Core rule
 
 Hierarchy comes from scale + whitespace + one accent, never from decoration. Grid first, type does the work, everything else is removed.
+
+## 0. Source image first — the style unlock
+
+If Aseem gives any AI any source image, that image unlocks its peak creativity for all styles. The source image is the style unlock: the AI extracts from it, then rebuilds in any style. No source image, no guessing from a bare word — ask for one, or work from the prompt description the same way. This section runs before Sections 1–6 on every job that has a source image or a described look.
+
+### Style is not subject
+
+Style is how the picture looks: medium, light, palette, composition, camera angle, lens feel, depth of field, texture (grain, paper, brushwork), and mood. Subject is what it shows: the person, product, building, logo, character, words on a sign. Borrow the style, never the subject. Reproducing the reference's subject, composition and details together is copying. Change the subject and the composition, keep the treatment. Describe visual qualities, never "in the style of [living artist]". Leave out faces, logos and trademarks from a reference you do not own, and upload only images you are allowed to share.
+
+### Extract the Design DNA first
+
+Read the source image and write it down in concrete values — hex colours, approximate sizes, named fonts — before making anything. One source, one reference, one clear role per image.
+
+| DNA field | What to extract |
+|---|---|
+| Layout / composition | Grid, centred / asymmetric / layered, content zones and their relationships, alignment, margins, eye path (first → second → third), aspect ratio |
+| Palette + proportions | 5 dominant swatches with hex + approximate % of the frame each covers (big quiet background first, mid-ground masses, small vivid highlights). Raw extraction is the start, not the palette — refine it: cut, mute, widen the value range, keep one accent (see Section 2C) |
+| Texture / material | Matte, glossy, paper grain, noise, fabric, metallic; overlay effects (grain, halftone, blur, duotone); shadow style (none, soft, hard, long, coloured); flat or layered depth |
+| Lighting | Direction, hardness, colour temperature, contrast (lifted blacks? crushed shadows?), highlights vs shadows |
+| Mood | What it feels like before you can describe it — calm, uneasy, warm, lonely, cinematic — and how it is achieved ("uneasy: low contrast, off-centre subject, heavy negative space above") |
+| Medium / era | Oil, gouache, watercolour, 35mm film, 3D render, vector, pencil, screen print; era as compression (one era word instead of twelve attributes) |
+| Type feel | If text is present: serif / grotesk / mono, weight, size, tracking, tone of the headline (formal, playful, poetic, provocative, minimal) |
+| Copy tone | Headline voice and register the image implies |
+
+Then strip the subject out and keep a reusable style line: "warm morning light from the side, matte linen texture, cream + terracotta + sage palette, eye-level framing, shallow depth of field, calm and handmade" — no person, no product, no place in it.
+
+### The four levers of style
+
+Every style decomposes into four levers, pulled independently: **medium** (what it pretends to be made of — the single most powerful word, it constrains texture, edge quality and colour behaviour), **era**, **palette** (which colours, in what proportion, with what relationship), **mood** (paired with how it is achieved). Name all four before building. Pick one medium only — stacking several styles ("film grain, anime, oil painting, 3D") is a mistake.
+
+### Style strength
+
+When the tool takes a style reference directly (Midjourney `--sref`, Flux/SDXL IP-Adapter, Nano Banana / Gemini image upload): `--sw 50` = loose matching, `--sw 100` = default, `--sw 300` = heavy locked-in look. In a plain chat/image tool with no strength slider, control strength in words: "borrow only the palette" (weak), "borrow palette + texture" (medium), "restyle the whole scene in this medium" (strong). One change at a time — a new pose, new background, new costume and new medium all at once makes it impossible to tell which instruction caused an unwanted change. Establish the treatment first, then edit.
+
+### Choose the style — pixxer thinks, then creates
+
+Pixxer does not wait for Aseem to name a style. It reads the source image / prompt description — mood, subject, audience, use — scores which styles fit, picks one, states the reason in one line, then creates in that style.
+
+**Style-decision rule:**
+1. Read the brief: mood (from the DNA), subject, audience, use (pin / wallpaper / reel / poster), and what the pin must do (sell, save as inspiration, teach, plan).
+2. Score the styles against it — brutalist (shouts, pattern interrupt, statement), editorial (whispers, story, magazine authority), minimal (calm, expensive, quiet luxury), anime (hype, character, glow), fashion / interior / food / travel (see Section 6 genre map).
+3. Pick the highest scorer. If two tie, pick the one that contrasts most with what surrounds it in the feed.
+4. State the choice in one line before the work: "Style chosen: Editorial — because the source is soft morning light and the pin must tell a story, not shout."
+5. Create in that style only. One style per piece (Section 1 checklist).
+
+Quick scoring guide: soft light + warm palette + story to tell → Editorial. Hard contrast + one loud idea + statement → Brutalist. Quiet palette + lots of empty space + premium feel → Minimal. Character + glow + hype → Anime. A clear plan / list / how-to → the genre's own look from Section 6 (checklist, collage, map pin).
+
+### Workflow
+
+1. Source image in (or a prompt description, treated the same way). Give it a role: "image 1 = content, image 2 = style reference" — never "make it like this".
+2. Extract the Design DNA table above. Keep the source in view; compare the result against it, never from memory.
+3. Strip the subject, keep the style line. Name the four levers.
+4. Choose the style by the decision rule above, state why in one line.
+5. Build in that style using Sections 1–6 (type ladder, palette, genre copy).
+6. Check subject and style separately: is the subject still the right one, with no reference objects leaked in? Is the treatment consistent across subject and background?
+7. Refine one property at a time: too strong a colour shift → narrow to texture alone; barely changed → replace vague adjectives with visible traits ("broad opaque strokes, simplified edges, limited colours").
+
+### What NOT to do
+
+- Do not trace or copy the source image, its subject, or its exact composition.
+- Do not keep the source's subject when the new pin needs a different one.
+- Do not let reference objects leak in (the vase, the book, the logo from the style image).
+- Do not let one genre become the default — space/dark is one genre among many, never the fallback. When no genre is named, the style-decision rule above picks, it does not default to space.
+- Do not stack several references with conflicting styles; start with one.
+- Do not expect an exact match — image models reinterpret on every run, plan for a few iterations, and keep source + reference + prompt together for a matching series.
+
+### Worked example — AI chooses the style (non-space source)
+
+Source image (given by Aseem): a fashion photo — a woman in a cream linen shirt against a warm terracotta wall, soft morning light from the left, shot eye-level, shallow depth of field, matte linen texture, calm and handmade.
+
+Design DNA extracted: palette cream #F7EFE3 ~55%, ink #2B2118 ~15%, terracotta #B4552D ~15%, sage #7A8B6F ~10%, warm white #FFF8ED ~5%; texture matte linen + fine grain; light soft, warm, from the left, lifted shadows; mood calm, handmade, slow morning; medium photograph, editorial; type feel — none in the source, so the pin supplies it.
+
+Style chosen: **Editorial — because the source is soft morning light with a story to tell, and the pin is a fashion feature, not a statement.** (Brutalist scored low: the light is soft, not hard; the mood is calm, not loud. Minimal scored second: the palette is quiet, but the photo has a story and a face, which editorial carries better.)
+
+Rebuild 1 — Editorial pin (1000×1500): warm paper #F7EFE3, kicker `FASHION / 04` (Inter 12px, +0.14em, terracotta #B4552D), headline "Linen, Worn Soft" (Fraunces 56px/1.07), deck "Three shirts, one slow morning." (Source Serif italic 21px), hero photo full-bleed below the headline, body 62ch, pull quote "Soft is not simple. It is worn in." (32px Fraunces italic), caption 13px Inter. Title: "Linen Shirts for Slow Mornings: 3 Easy Outfits". Description: "Cream linen, terracotta walls and soft morning light — three easy linen outfits for a slow, handmade wardrobe. Save this calm fashion inspiration."
+
+Rebuild 2 — same DNA, Brutalist pin: black #0A0A0A background, headline "LINEN" (Archivo Black 192px, cropped by the top edge), one terracotta #B4552D meta-label in Space Mono 12px bottom-left `[FABRIC.001 // LINEN, CREAM, TERRACOTTA]`, 1px border frame inset 24px, no photo, no shadow. Same source, different style — the palette and the calm mood survive, the subject and the treatment change. The same DNA also rebuilds as Minimal (cream field, one small centred serif line, terracotta accent only) and as an ASCII portrait (Section 3, 120 wide, Bourke 70, Floyd–Steinberg).
+
+### Section 0 checklist
+
+- [ ] Source image (or prompt description) read first; Design DNA table written in concrete values before anything is made.
+- [ ] Style and subject separated; style line has no subject in it; no reference objects leak into the output.
+- [ ] Four levers named (medium, era, palette, mood); one medium only.
+- [ ] Style chosen by the decision rule and stated in one line with its reason — never defaulted to space/dark, never waited on Aseem to name it.
+- [ ] One style per piece; subject and style checked separately; refined one property at a time.
 
 ## 1. Pinterest-level graphic design aesthetics
 
@@ -33,7 +118,7 @@ Worked example — Aseem's space/dark Pinterest pin (1000×1500): background #0A
 - Motion is restrained: hover 150ms colour shift or image scale 1.02, reveals fade 400ms once — like a page turning, never like an app.
 - Eye path: kicker → headline → deck (standfirst, 20–22px serif italic) → drop-cap opening → pull quote → CTA.
 
-Worked example — editorial pin for a space feature: kicker `SPACE / 07` (Inter 12px, +0.14em, uppercase), headline "The Moon Is Not Empty" (Fraunces 56px/1.07, -0.01em), deck "What the dark side keeps, in three photographs." (Source Serif italic 21px), hero image full-bleed below the headline, body column 62ch, pull quote "The dark is not empty. It is unlabelled." set 32px Fraunces italic across 8 columns, caption 13px Inter with photographer credit.
+Worked example — editorial pin for a Japandi interior feature: kicker `HOME / 12` (Inter 12px, +0.14em, uppercase), headline "The Room Is Not Empty" (Fraunces 56px/1.07, -0.01em), deck "What a quiet room keeps, in three photographs." (Source Serif italic 21px), hero image full-bleed below the headline, body column 62ch, pull quote "Empty is not unfinished. It is unlabelled." set 32px Fraunces italic across 8 columns, caption 13px Inter with photographer credit.
 
 ### 1C. Font hierarchy — the ladder
 
@@ -63,7 +148,7 @@ Rules: display tracking tightens (-0.02 to -0.05em); all-caps labels always loos
 - After approval, convert the board into a written spec on the same page: the agreed properties, the boundaries (from the anti-references, phrased as what the project is *not*), and the open questions the board deliberately did not settle.
 - Five-second test: a stranger looks for five seconds and names three words. If they do not match the intended feeling, remove the elements causing the mismatch, even if they are beautiful.
 
-Worked example — moodboard for Aseem's space/dark Pinterest direction: Question: "Is this direction deep space, or neon sci-fi?" Clusters: (1) "Black is the paper, not the ink" — deep-space photography, crushed blacks, grain; (2) "One acid signal per frame" — hazard-yellow / acid-green accents on black; (3) "Type is the image" — oversized grotesk headlines, mono meta-labels. Anti-references: purple-blue gradient space art, glassmorphism cards. Spec out: properties = crushed blacks + one acid accent + type-led; boundary = no gradients, no purple nebulae, no glass; open question = serif or grotesk for long-form captions.
+Worked example — moodboard for Aseem's warm linen fashion direction: Question: "Is this direction soft and handmade, or crisp and tailored?" Clusters: (1) "Colour comes from fabric, not ink" — cream linen, terracotta walls, sage accents, matte texture; (2) "One warm signal per frame" — a single terracotta accent on cream; (3) "Type is quiet" — small serif headlines, mono meta-labels, lots of white space. Anti-references: neon streetwear, glassmorphism cards, purple gradients. Spec out: properties = warm neutrals + one terracotta accent + quiet type; boundary = no neon, no gradients, no glass; open question = serif or grotesk for long-form captions.
 
 ### Section 1 checklist
 
@@ -110,12 +195,14 @@ Worked example — kern "DOOM" in Archivo Black at 192px: D–O is a round/strai
 - Refinement rule: keep hue and saturation constant, adjust only lightness. If a colour fails on white, drop lightness below ~30%; if it fails on black, raise it above ~70%. Changing hue to find a passing pair shifts the palette away from the image that inspired it.
 - Tonal ramps: build each hue into a 12-stop ramp (50–950). Space the stops by perceived lightness (OKLab), not raw HSL numbers — linear HSL spacing looks uneven. The seed hex stays untouched at its base stop; stops before it are lighter, after it darker. Check every text/background pairing in both light and dark mode, separately.
 
-Worked example — palette from a space photo (dark sky, one acid star): seed ink #0A0A0A, paper #F2F0E9, acid #C8FF00, signal red #FF2B2B. Contrast, computed with the luminance formula above:
-- #F2F0E9 on #0A0A0A = 17.36:1 (AAA, body safe)
-- #C8FF00 on #0A0A0A = 16.74:1 (AAA, accent text safe — rare for an accent)
-- #FF2B2B on #0A0A0A = 5.31:1 (AA normal, fails AAA — use for large text / UI only)
-- Editorial pair: #1A1815 on #FDFBF7 = 17.14:1 (AAA); #8C2F1B on #FDFBF7 = 8.01:1 (AAA); #6B6259 on #FDFBF7 = 5.78:1 (AA normal — captions only, never body).
-Ramp for the acid: #C8FF00 at stop 500, lighter stops toward #F4FFD6, darker toward #3D4D00, spaced by perceived lightness; text on the light stops must be ink #0A0A0A, text on the dark stops paper #F2F0E9.
+Worked example — palette from a source image (warm linen fashion photo: cream shirt, terracotta wall, sage accent, soft morning light): seed paper #F7EFE3, ink #2B2118, terracotta #B4552D, sage #7A8B6F, warm white #FFF8ED. Contrast, computed with the luminance formula above:
+- #2B2118 on #F7EFE3 = 13.81:1 (AAA, body safe)
+- #B4552D on #F7EFE3 = 4.30:1 (fails AA normal 4.5:1 — large text / UI only, never body)
+- #7A8B6F on #F7EFE3 = 3.20:1 (AA large only — never body, never small captions)
+- #F7EFE3 on #2B2118 = 13.81:1 (AAA, body safe on dark)
+- #B4552D on #2B2118 = 3.21:1 (AA large only)
+- Editorial pair: #2B2118 on #FFF8ED = 14.93:1 (AAA).
+Ramp for the terracotta: #B4552D at stop 500, lighter stops toward #FBE9DC, darker toward #3A1E0E, spaced by perceived lightness; text on the light stops must be ink #2B2118, text on the dark stops cream #F7EFE3. For comparison, the VOID pin's acid #C8FF00 on #0A0A0A = 16.74:1 (AAA) — a rare accent that passes as text.
 
 ### Section 2 checklist
 
@@ -377,6 +464,62 @@ One timeline = one reel beat — every motion is a declared track with a named e
 - [ ] One timeline = one reel beat; the same beat is declared once and rendered in HTML, GLSL, or Alight Motion from that declaration.
 - [ ] Templates used from the validated folder, not rewritten from memory.
 
+## 6. Pin copy & genres
+
+No genre is the default. Space/dark is one genre among many, equal weight to the others — when a prompt names no genre, ask or pick from the brief, never fall back to space.
+
+### General title & description rules (all genres)
+
+- Format: vertical 2:3, 1000×1500 px. One clear idea per pin.
+- Title: max 100 characters, but only the first ~40 show in the feed — put the main keyword + the payoff in the first 40. Under 20 characters is too generic. Range to write for: 40–100 characters.
+- Description: max 800 characters (500 in bulk upload). It does NOT show in the home/search feed — Pinterest uses it for search matching and it is read only when someone opens the pin. Sweet spot: 150–400 characters, 2–3 natural sentences. Structure: keyword lead in the first 50–75 characters → 1–3 sentences with 2–3 related phrases → call-to-action at the end.
+- Keywords: 1 primary keyword + 2–3 supporting phrases, written as natural sentences. Never a comma-separated keyword list — Pinterest treats that as spam. Title is the strongest ranking signal; keywords also belong in the description, board title/description, alt text, on-image text (Pinterest OCRs it), and the destination URL. Alt text: 500 characters, describe the image plainly, main keyword once.
+- Hashtags: effectively dead — not clickable, no hashtag feed; since Oct 2023 Pinterest strips the `#` and treats the word as a plain search term, and its own SEO guidance does not mention them. Skip them; spend the characters on sentences. Use Pinterest topic tags instead (up to 10, chosen from Pinterest's list, invisible to viewers). Note: hashtag-heavy descriptions are still common on wallpaper pins in the wild — common, not required, not recommended.
+- Call-to-action: explicit CTAs lift click-through (~15–20% in one 2026 analysis, directional not official). Use: "Shop the bundle", "See options", "Grab the free planner below", "Printable plan on the blog", "Tap to see the full routine".
+- Fresh copy per pin, even for the same link — repetitive near-duplicate pins are treated as spam. Link must match the pin; the landing page must deliver exactly what the title promised.
+- Specific beats vague: concrete titles (number, time, price, place, audience) beat generic ones by ~60–90% on CTR + saves in a 240-pin 2026 test.
+
+### Genre map
+
+One line per genre: look + title formula + description formula + example.
+
+**Space / dark aesthetic** — Look: full-bleed vertical, deep black, glowing nebula core (purple/blue/magenta), dense starfield, silhouette for scale, little or no on-image text; OLED-friendly dark area for clock/icons. Title formula: mood + subject + use + `4K`. Description formula: mood + colours + where it fits (phone/desktop, OLED) + tags as words. Example title: "Black Galaxy Space Nebula – 4K Starfield Wallpaper". Example description: "Black galaxy wallpaper featuring a stunning dark nebula, glowing stars, and deep-space cosmic details. Perfect for a beautiful black space aesthetic on your phone."
+
+**Anime / manga** — Look: vertical character close-up or collage, bold aura/glow (purple, red, pink), high saturation, emoji in title, one iconic character/moment. Title formula: character + series first, then style/use + `4K / HD / Wallpaper`. Description formula: 1–2 hype sentences about the character/moment + a question to fans + use case (mobile / iPhone / Android / lockscreen). Example title: "Solo Leveling Wallpaper ⚔️🖤 | Sung Jin-Woo & Shadow Knight Aura". Example description: "The moment a weak hunter stopped fearing monsters… and monsters started fearing him 💀🔥 Would you accept the Shadow Monarch's power? 👀"
+
+**Art / illustration** — Look: artwork shown framed in a room/mockup first (answers "how will it look on my wall?"), overlay states what it is: "Printable Wall Art", "Digital Download", "Set of 3". Title formula: subject + medium/style + room/use + format. Description formula: what it shows + medium/style + where it fits + sizes included + "digital download — no physical item shipped" + CTA. Example title: "Sage kitchen herb printable wall art, set of 3". Example description: "This croissant art print shows a simple café table moment — two cups of coffee and fresh pastries on a sunny checked cloth, illustrated in a warm retro cafe art style. Instant download — no physical item will be shipped."
+
+**Nature** — Look: full-bleed vertical photo, usually no text on the image, golden hour/sunset, misty mountains, calm lake/ocean, strong colour mood; place often named. Title formula: place + mood + use. Description formula: mood sentence + use (wallpaper/phone background/mood board) + soft save CTA. Example title: "🌴 Golden Hour Serenity | Calm Ocean Sunset Aesthetic". Example description: "Soft sunset hues, gentle ocean waves, and peaceful tropical vibes. A reminder to slow down and enjoy the beauty of the present moment. Perfect for aesthetic inspiration and dreamy sunset wallpapers."
+
+**Fashion** — Look: full-length outfit photo or flat lay on a plain surface, short bold overlay naming the look, consistent colours/fonts per creator, seasonal timing (pin ~2 months early). Title formula: keyword first — item + occasion + season + style, with numbers/budget/audience ("5 outfits", "under $100", "for moms"). Description formula: pieces + occasion + who it suits, keyword repeated naturally; affiliate disclosure near the start if links earn commission. Example title: "How to style wide leg jeans for fall: 5 casual outfits". Example description: "Looking for easy fall outfits with sneakers? These casual autumn looks show you how to style sneakers with jeans, midi skirts, and oversized blazers."
+
+**Interior / home decor** — Look: bright, clean room photo (whole room, a close detail, or before/after), one clear promise in the overlay, neutral/warm or style-matched palette (boho, Japandi, Scandinavian, farmhouse, minimalist). Title formula: room + style + constraint (size/budget/situation) + number/payoff. Description formula (4 sentences): (1) main keyword in a natural sentence, (2) related details (materials, layout, pieces), (3) who it is for / problem solved, (4) what is on the other side of the click. Example title: "Small Living Room Ideas: 15 Cozy Layouts That Make Space Feel Bigger". Example description: "Small living room ideas for apartments: cozy layouts, a narrow sofa, floating shelves and neutral decor that make a tiny room feel bigger."
+
+**Food / recipes** — Look: close-up, well-lit shot of the finished dish that reads small on a phone; short overlay naming the dish + its hook ("5-ingredient banana bread"); big readable fonts, script fonts cost clicks. Title formula: dish name first, then the appeal — easy, quick, healthy, one-pan, ingredient count, time, diet, method. Description formula: what it is + why it is good + when to make it; do NOT list ingredients/instructions on the pin — that kills the click. Example title: "15-minute garlic butter pasta for busy weeknights". Example description: "Creamy butternut squash soup, healthy and easy — a cozy make-ahead soup for busy weeknights, ready in one pot." Titles with a specific payoff (time/price/ingredient count) had a median click rate of 1.86% vs 0.49% for others (2,320 pins, 2026).
+
+**Travel** — Look: tall destination photo with a short overlay ("3 Days in Lisbon"), like a magazine cover; variants per post: hero photo, list pin, packing/checklist pin, map/route pin, short video pin. Title formula: destination + type of help (itinerary, things to do, budget, packing, first-timer). Description formula: same destination + help words as the title + what the linked post delivers (day-by-day plan, map, prices). Example title: "3 day Lisbon itinerary for first-timers (with map)". Example description: "3-day Lisbon itinerary for first-timers, with a map and day-by-day plan — the best viewpoints, neighbourhoods to stay in, and what to skip." Personal-story titles ("Lisbon Diaries") save poorly; planning content saves.
+
+**Quotes / typography** — Look: tall vertical, one quote centred, large serif or clean sans, max 2 fonts, clean beige/white/pastel background, high contrast, plenty of padding; no busy photo behind text (or a dark overlay / solid panel behind it). Title formula: `[mood/topic] + quotes`, short, ~30–60 characters, keyword first. Description formula: restate the quote's theme + who it is for + where to use it (morning routine, journal, wallpaper, lock screen); save CTA is usually implicit. Example title: "Calm morning routine quotes". Example description: "A calm morning routine quote to start your day slowly. Save this for your journal, wallpaper or morning reset — soft, simple words for a quieter start." Relatability beats cleverness; readability at thumbnail size is ~35% of engagement.
+
+**Minimal** — Look: extreme white/negative space, neutral palette (off-white, beige, cream, olive, soft pink, black text), one small centred serif phrase or one photo + short headline, one accent only. Title formula: `[number] + [topic] + [aesthetic word]` — keywords searchers use: minimalist, Japandi, Scandinavian, quiet luxury, clean girl aesthetic. Description formula: what the pin delivers + 2–4 related keywords naturally + soft save CTA. Example title: "30 Japandi Living Room Ideas That Feel Expensive". Example description: "5 cozy Scandinavian decor ideas for a calm, uncluttered living room — soft neutrals, natural wood and simple styling. Save this minimalist home inspiration for your next refresh."
+
+**Brutalist** — Look: two sub-types — (a) graphic posters: enormous heavy black sans, type touching/cropped by edges, thick black rules and solid blocks, white background + one crude fluorescent accent, uneven margins, no decoration; (b) interiors/architecture: raw concrete, double-height ceilings, skylights, polished concrete floors, monochrome + muted tones. Title formula: short, blunt, statement-like — for posters the statement itself is the title; for interiors, descriptive + keyword-stacked. Description formula: descriptive keyword list + save-for-board CTA (inspiration, not a link click); more hashtag-heavy than other genres in practice. Example title: "FIGHT" / "EXPRESS YOURSELF" (poster) or "Massive brutalist artist loft featuring raw concrete architecture…". Example description: "Massive brutalist artist loft featuring raw concrete architecture, giant contemporary paintings, double-height ceilings, skylights, polished concrete floors, and luxurious industrial interiors. Perfect inspiration for billionaire creative spaces, modern art studios, brutalist homes, and Architectural Digest-style dream interiors." Pattern interrupt wins: surrounded by soft pastels, a sheet of enormous black type gets saved as design reference.
+
+**Editorial / magazine** — Look: magazine-cover logic — cream/off-white canvas, large high-contrast Didone serif masthead (Didot/Bodoni-style), one hero photo full-bleed or framed, 2–3 small cover lines, contents list with page numbers, issue tag ("The Edit · Issue 12"); masthead and hero headline never the same size; 70/30 white-space split, type overlapping the photo edge ("frame-break"). Title formula: 40–70 characters, benefit + format + audience, or a question/curiosity line that still names the topic. Description formula: who it is for + what it covers + what the reader can do with it, complete sentences, keywords woven in, no hashtag row. Example title: "7 Editorial Pinterest Design Trends for Small Brands". Example description: "Learn how to give Canva Pins an editorial look using stronger typography, image crops, spacing, and consistent brand details. These practical Pinterest design ideas are made for bloggers and small brands." One headline max ~9 words on the image; the fuller title lives in the pin title field.
+
+**Fitness** — Look: tall vertical, bold condensed type (Oswald, Montserrat/Poppins for a friendlier tone), mid-movement action photos (bottom of a squat, kettlebell swing — not static selfies), collage layouts for multi-move routines, checklist/printable graphics; high contrast, stripped back — black with white type, or bright lime with near-black type. Title formula: constraint first — time, equipment, level, then muscle group/goal. Description formula: what it is + who it is for → structure (rounds, moves, modifications) → what they get on click (printable/guide). Example title: "20 Minute Home Workout, No Equipment, Beginner Friendly". Example description: "A 20 minute home workout with no equipment, built for beginners. Four rounds of five moves, with the modifications for knees and wrists. Printable plan on the blog." Pins are saved as plans — a workout to try tonight, a challenge to start Monday. Calm, achievable, beginner-friendly beats extreme/intense; keep claims modest, no fast-weight-loss promises or medical claims.
+
+**Tech / gadgets** — Look: clean single product photo, minimal clutter, 3–6 words of bold overlay text, high contrast, readable fonts; also desk-setup flat lays, numbered roundup infographics ("Top 10…"), comparison/pros-and-cons visuals, unboxing and setup-step photos, short video demos. Title formula: `[Product] + [Use case] + [Audience/Device] + (optional price]` — "Best…", gift guides, problem/solution framings dominate. Description formula: problem solved + key specs/features + CTA ("Shop bundle", "See options"). Example title: "Best Fast Chargers for iPhone: Reliable, Travel-Friendly Options". Example description: "The Aero Pro Standing Desk for professionals. Take your setup to the next level. This 72-inch standing desk offers massive room and vibrant RGB lighting. With adjustable height and anti-collision tech, you stay comfortable and focused in-game." Shopping-decision content wins — gift guides, bundles/starter kits, compatibility pins ("Best iPhone 15 cases — slim vs rugged"), price-bounded roundups — not random product photos.
+
+### Section 6 checklist
+
+- [ ] Genre named in the brief, never defaulted to space/dark.
+- [ ] Title 40–100 characters, keyword + payoff in the first 40.
+- [ ] Description 150–400 characters, keyword lead in the first 50–75, CTA at the end.
+- [ ] Keywords as natural sentences, never a comma-separated list; no hashtags, topic tags instead.
+- [ ] Fresh copy per pin, even for the same link; link matches the pin exactly.
+- [ ] Title/description use the genre's formula from the map above, with that genre's example as the check.
+
 ## Sources
 
 - method.ac games: type.method.ac (Kern Type), shape.method.ac (Shape Type), color.method.ac (Color Game), bezier.method.ac (Bézier Game), boolean.method.ac (Boolean Game).
@@ -385,4 +528,5 @@ One timeline = one reel beat — every motion is a declared track with a named e
 - Moodboard: Framekit moodboard guide (framekit.ai).
 - Brutalist / Swiss: Webflow brutalism guide, Agence Wagner guide, Swiss grid references.
 - Alight Motion: alightmotionsapp.org XML guide; real exported Alight Motion XML files (4.0–5.0, Android).
-- Training logs: `~/workspace/goals/creative-design-training-for-doom/hidden_files/training-log.md`, `training-log-2.md`, and `training-log-ascii.md` (deep ASCII training; source skill `~/workspace/custom-skills/ascii-art/`).
+- Source image first: PhotoGenerAI style-reference guide (photogenerai.com), Vynoe image-to-prompt guide (vynoe.com), Lov Visual Clone Design DNA extractor (skillmd.com), Studio Matrx palettes-from-inspiration (studiomatrx.org), FreeAcademy style/mood/artistic reference (freeacademy.ai), Midjourney --sref / --sw via reupload.io.
+- Training logs: `~/workspace/goals/creative-design-training-for-doom/hidden_files/training-log.md`, `training-log-2.md`, `training-log-ascii.md` (deep ASCII training; source skill `~/workspace/custom-skills/ascii-art/`), `training-log-pinterest-genres.md`, and `training-log-source-image.md` (source-image-first redo, Dec 7, 16:13 IST).
