@@ -788,6 +788,107 @@ Portrait from Section 3 (120 wide, Bourke 70, Floyd–Steinberg) as an animated 
 - [ ] Polarity, luminance, width, ramp and dithering from Section 3 still applied — animation does not replace them.
 - [ ] Output is HTML, stated as such; static/plain-text version offered separately if the destination needs it.
 
+## 14. Indian creator pins — the sick ones
+
+Source: Indian creators and design guides studied Dec 9, 2026 (full log: `training-log-indian-creators.md`). The rule underneath all of them: Indian creator pins win by density done with discipline — colour at full saturation, type that is itself the picture, one cultural motif repeated until it becomes the brand. The Western rule "one accent, lots of white" is inverted here: the ground is warm and full, the ornament is generous, and hierarchy comes from size + saturation, not from emptiness.
+
+### 14A. The Indian palettes — use these, not a generic warm palette
+
+- **Festive (Diwali / Holi):** ivory ground #fff8e7, vermilion #e63946, saffron #ff9f1c, gold #d4af37 generous on ornament lines and glow, royal violet #7b2d8e, peacock teal #2a9d8f (the one cool tone). Never cold blue-grey, never pure black ground, never sharp corners without rounding. Radius 12px, gradient bands exactly 3 stops.
+- **Desi aesthetic (from Indian creators):** Marigold Red #CB2F10, Haveli Brick #B25E1C, Turmeric #F2B330, Jaipur Pink #C75B5E, Jodhpur Blue #2F4E86, Ghee Cream #F2D79B. Ratio 60% dominant / 30% supporting neutral / 10% accent. Neutrals: Warm Cream #F5ECE1, Deep Brown-Black #3A1207.
+- **Bollywood poster (1970s):** Bengal red #b3121b ground, saffron orange #f28c1c, yellow #ffd23f ink, royal blue #1b6fa8, skin #e8a07f, near-black #1a1418. Every hue at maximum saturation — the poster had to sell from 30 paces in sunlight.
+- **Mehndi / wedding:** henna reddish-brown / deep maroon stain, gold accents, green + gold, pink floral, red + brown.
+
+### 14B. Devanagari type — the headline is the picture
+
+- One Devanagari display face + one clean Latin sans (Inter / Hind) for the caption. Never two decorative Devanagari faces fighting.
+- **Display:** AMS Shikha (bold publication, editorial), AMS Ganesha / AMS Aakash (calligraphic, festival, thick strokes), AMS Adiyogi (bold calligraphy, dominates), Khand (wide, bold, hoardings), Koyla (dramatic, posters/album covers), Brahmos (condensed, authority), Yatra One / Samarkan (cinematic, film/festival).
+- **Warm / handwritten:** Kalam, Amita, Tillana, Rozha One, Modak, Alkatra.
+- **Free modern defaults (Google Fonts):** Hind, Anek Devanagari, Noto Sans/Serif Devanagari, Teko Bold, Mukta Extra Bold.
+- English + Hindi on the same pin is the norm: the Hindi word is the picture, the English is the small caption. Example: चाय लवर big, "chai lover" small underneath.
+
+### 14C. The graphics — one motif, repeated until it is the brand
+
+- **Mandala / paisley / jaali:** mandala card (ivory, 12px radius, 1px gold border, 96–160px mandala, vermilion core dot), paisley as the frame, jaali lace mesh as the fill. Ornament may fill and overlap — a festival is dense by nature.
+- **Diya / petal / jewel:** diya lamp 32–64px with a saffron flame and gold glow, 2–4 per pin; petal scatter 8–20 petals at 40–80% opacity; 3-stop jewel gradient band 8–16px tall between sections.
+- **Bollywood:** monumental faces bursting diagonally, floating star heads stacked above smaller vignettes, no frames, scenes dissolving into each other, background never neutral, hand-drawn 3D title logo with extruded + drop-shadowed capitals, Hindi + English + Urdu on the same sheet, visible brush strokes, grainy aged paper. Avoids: white space, modular grid, monochrome, flat.
+- **Truck art / hand-painted signboard:** hand-painted typography, shopfront motifs, bold palettes, witty puns — the lettering is hand-painted, not typeset.
+- **Mehndi trick:** hide a personal detail inside the pattern — initials, wedding date, hashtag tucked between paisleys. Guests hunt for it; the pin gets shared for it.
+
+### 14D. The voices — who to steal from, and what
+
+- **Alicia Souza (@aliciasouza):** happiness illustration — solid bright ground (yellow), flat comic figures, everyday Indian life (chai, "Sassy maasi"), bold pink arched lettering. Trick: the joke is the caption, the colour is the stop.
+- **MeanCurry (Sabari Venu):** satire + illustration, bold colour, one uncomfortable truth drawn loud.
+- **Srishti Guptaroy:** maximalist, loud, unapologetic — truck-art type, shopfront motifs, bold palettes, witty puns. Asian Paints Pujo yellow taxis.
+- **Surabhi Banerjee:** archival detail, muted calming tones — the quiet one; storybook detail (jewellery, Theyyam, Chhau).
+- **Shriya Murthy:** city tribute — one city, 12 iconic spots, whimsical playful colour.
+- **Vini Chandrashekhar:** folk art + mythology, a familiar global frame filled with desi content (Dashavatar, Ghibli set in India).
+- **Utkarsha Gaidhane:** bold unapologetic typography, 90s comic characters, exaggerated forms, nostalgia that never feels dated.
+- **Nonisha Negi:** Gen Z desi — zany characters, unexpected colour combos, playful chaos, warm but strange.
+- **Indian brands (Suta, Jaypore, Good Earth, Nykaa, Myntra, Asian Paints):** the brand is the storyteller, not the seller — tips, folklore, festival timing, craft process. The pin teaches one thing and the product is inside the lesson.
+
+### 14E. Worked examples (Indian, not space)
+
+- **Festive pin:** ivory #fff8e7 ground, mandala card centred, title "दिवाली" in AMS Aakash vermilion #e63946 96px, gold #d4af37 mandala behind it, diya lamps in two corners, 3-stop gradient band at the bottom. Title: "Diwali Decoration Ideas: 15 Mandala Diya Designs". Description: "Vermilion, saffron and gold — 15 diya and mandala ideas for a warm Diwali home. Save this festive inspiration."
+- **Chai typography pin:** warm cream ground, "चाय लवर" in Khand bold, black, cropped by the top edge (brutalist rule, Indian type), one turmeric #F2B330 accent label "CHAI / 07" in Space Mono. Title: "Chai Lover Quotes in Hindi". Description: "Chai, but make it a poster — bold Hindi type for every chai lover. Save it for your morning."
+- **Bollywood pin:** Bengal red #b3121b ground, one monumental face diagonal, yellow #ffd23f 3D title "SHOLAY" extruded with a hard shadow, saffron sunburst behind, small vignettes dissolving at the edges. Title: "70s Bollywood Poster Art: Hand-Painted Classics". Description: "Hand-painted Bollywood posters — saturated, dramatic, loud. The golden era, one frame at a time."
+
+### Section 14 checklist
+
+- [ ] Palette is one of the Indian systems above, with hex values written down — not a generic warm palette.
+- [ ] At most one Devanagari display face; Hindi word is the picture, English is the caption.
+- [ ] One motif repeated (mandala / paisley / diya / truck type) — not three motifs competing.
+- [ ] Density is deliberate: ornament fills and overlaps, but the headline still reads at 236px feed width.
+- [ ] No cold blue-grey, no pure black ground, no white-space minimalism dressed as "Indian".
+
+## 15. Pin-making — render it, not just brief it
+
+Source: pin-making skills studied Dec 9, 2026, methods in pixxer's own words, credited per method — nothing copied verbatim in full. Pixxer already briefs and designs (Sections 0–14); this section is how the pin becomes a real 1000×1500 file.
+
+### 15A. Render with Pillow, free — the default route (pinterest-skill, MIT)
+
+One page + your photos → 3–5 fresh pins, each a different layout: photo, split, grid, big-number, list, photo-only, all 1000×1500. Render at 2× then scale down for crisp text; subject kept in the crop; headline fitted to its box; video pins 2:3 / 9:16 opening on the strongest frame. Batch preview in the home feed at real size before anything is scheduled. Checks before shipping: JPEG/PNG ≤20MB, 2:3, title ≤100 chars with the keyword in the first 40, description ≤800 chars with the point in the first 500, alt text ≤500 chars, no hashtags, link = the page's final URL (no shorteners, no redirects), no look-alike pins for one page, no picture already pinned to the same page, one pin a day, new pins for one page a week apart. Judge from day 30, by outbound clicks then saves — never before.
+
+### 15B. One locked design system, reused by reference (pinterest-writer, tylerprogramming/claude-skills — license not stated, check before reuse)
+
+A proven winning system, not a new design per pin: warm cream #FAF7F2 ground with a barely-visible circuit texture, terracotta-orange gradient icons #D97757 → #C96342, 5 horizontal white cards with soft shadow, dark-navy ALL-CAPS headline (2 lines max), bold label + 1-line descriptor + 3 checkmarks per card, handle centred at the bottom. Consistency trick: pass the Day-1 pin as a reference image to the image model (Nano Banana Pro) so every new pin matches the system. For pixxer: lock Aseem's system the same way — one ground, one accent gradient, one card style, one headline rule — then re-skin it to his Brutalist/Editorial/DNA, never copy Tyler's system as-is.
+
+### 15C. Safe zones — what the feed covers (designskills social-media-graphic, MIT)
+
+Standard Pin 1000×1500 (2:3). Long Pin 1000×2100 (1:2.1) — hook in the top 1500px, the feed crops taller pins. Keep ~80px clear top and bottom: the Save button and icons overlay the corners. Logo small, bottom-centre or top-left. Headline readable at ~236px feed width — if it cannot be read there, it cannot be read on a phone. Bottom-right corner is covered by Pinterest UI; never put the key word there.
+
+### 15D. Legible text in generated pins (content-image-suite infographic-generator — Proprietary, learn the approach, do not copy its text)
+
+Image models mangle text. The fix used by the best legible-text maker: generate with a model that renders text well (gpt-image-2, not Gemini, for text), pick a composition from a fixed list (default for pins: `vertical-stack`), build the prompt with style + palette + composition locked, and run a quality gate that checks spelling before shipping. For pixxer: when a pin's headline must be spelled exactly, prefer a text-rendering model, or render the text with Pillow on top of the generated image instead of asking the model to draw it.
+
+### 15E. Batch from a CSV, free (pin-maker-free, MIT)
+
+The simplest batch route: a CSV of title / subtitle / link / price / image → one 1000×1500 pin per row, plus a second CSV with pin title + description per image, ready to paste. Layout: cover image blurred and darkened as the background, cover fitted on top, white panel at the bottom with the title (max 3 lines), subtitle, and price/brand/domain at the very bottom. Rows without an image get a plain pin in the brand colour with the brand name. Setup: `python3 -m venv pin-env`, `pip install Pillow`, `python3 pin_maker_free.py --csv sample-pins.csv --config config.json --out out`. Reported result behind it: 566 → 37,200 monthly views in 11 days, 0 followers — views are not clicks or sales, but the pins are why the account gets seen at all.
+
+### 15F. A tiny composer for dark pins (pinforge, MIT, PyPI 0.1.1)
+
+`pip install pinforge`, then `pinforge compose --image card.jpg --title … --footer example.com --brand Example --out pin.png`. Dark starfield-backed pin: brand at the top, image framed and glowing in the middle, title + subtitle below, site address at the bottom. Colours, size, star density and fonts are all on `PinStyle`; same seed = same starfield. Use it for dark/starfield pins only — one style, no Brutalist/Editorial range. It also ranks what to publish first per locale from a Search Console export — same item, different language, different demand — do not reuse one ranking for every audience.
+
+### 15G. Finished images in every format, paid (eachlabs pinterest-pin-generation — license not shown, paid API)
+
+Standard 2:3 (1000×1500), Idea-Pin cover 9:16 (1080×1920), Square 1:1, Long 1:2.1 (1000×2100) for infographics, plus product, recipe, DIY, quote, and board-cover pins. Prompt structure: aspect ratio, pin type, visual style, mood/lighting, and text space — reserve the top 20–30% for overlay text. Needs a paid `EACHLABS_API_KEY`. Use only when a finished raster in a long/infographic format is needed and the free Pillow route cannot do it.
+
+### 15H. Official image path (anthropics/skills canvas-design)
+
+Anthropic's official `canvas-design` skill generates static images at any aspect ratio — vertical 2:3 pins and long infographics — and `pptx` builds frames for idea pins / carousels. No Pinterest presets; dimensions are specified manually. Use as a renderer, not as a design brain — pixxer decides the design, canvas-design makes the image.
+
+### 15I. The plaque overlay (pin-publisher, kubitt/cases-agents)
+
+Fit the image to 1000×1500, draw a semi-transparent dark band across the bottom, wrap and draw the heading in white inside the band. A concrete making technique for photo pins where the headline must sit on the image and stay readable. Its publishing/API part is parked for later.
+
+### Section 15 checklist
+
+- [ ] Render route chosen before designing: Pillow free (default), pinforge for dark pins, canvas-design / image model for finished rasters, CSV batch for many pins at once.
+- [ ] Safe zones respected: ~80px clear top/bottom, headline readable at 236px, nothing key in the bottom-right corner.
+- [ ] Text spelled exactly: text-rendering model, or Pillow text on top — never trust a model to draw a long headline.
+- [ ] Checks from 15A passed; batch previewed at real feed size; one pin a day, judged from day 30.
+- [ ] Paid/proprietary routes flagged as such (eachlabs, content-image-suite) — never presented as free.
+
 ## Sources
 
 - method.ac games: type.method.ac (Kern Type), shape.method.ac (Shape Type), color.method.ac (Color Game), bezier.method.ac (Bézier Game), boolean.method.ac (Boolean Game).
@@ -799,3 +900,5 @@ Portrait from Section 3 (120 wide, Bourke 70, Floyd–Steinberg) as an animated 
 - Source image first: PhotoGenerAI style-reference guide (photogenerai.com), Vynoe image-to-prompt guide (vynoe.com), Lov Visual Clone Design DNA extractor (skillmd.com), Studio Matrx palettes-from-inspiration (studiomatrx.org), FreeAcademy style/mood/artistic reference (freeacademy.ai), Midjourney --sref / --sw via reupload.io.
 - GitHub skills integrated Dec 9, 2026 (methods in pixxer's own words, with credit per section; nothing copied verbatim in full): social-media-skills/pinterest-skill (Section 7, MIT); social-media-skills/skills — pinterest-pin-design, capcut, reels-script (Section 8, MIT); musknguyen-dev/rea-edit-media (Section 9, MIT); NiazMorshed2007/reanimate (Section 9, MIT); Ilm-Alan/frontend-design (Section 10, MIT); Fast4gc/craft-ui (Section 11, MIT); boiniArun2006/alight-motion-xml-schema (Section 12, license unclear — NOASSERTION vs MIT in README, rules only, no text copied); ckorhonen/claude-skills ascii-pixel-art (Section 13, MIT).
 - Training logs: `~/workspace/goals/creative-design-training-for-doom/hidden_files/training-log.md`, `training-log-2.md`, `training-log-ascii.md` (deep ASCII training; source skill `~/workspace/custom-skills/ascii-art/`), `training-log-pinterest-genres.md`, and `training-log-source-image.md` (source-image-first redo, Dec 7, 16:13 IST).
+- Indian creator pins (Section 14, Dec 9, 2026): StyleKit Indian Festive; FiveElements Hindi font guides; FloraFountain art & culture influencers; Homegrown 6 illustrators; Sourav Manik Pinterest Trends 2026; Social Samosa Indian brands; Design by Curio / Stylogeny / Google Arts & Culture Bollywood posters; SheThePeople handicraft creators; HeenaStyle / Herzindagi / Manyavar mehndi. Full log: `training-log-indian-creators.md`.
+- Pin-making (Section 15, Dec 9, 2026, methods in pixxer's own words, credited, nothing copied verbatim in full): social-media-skills/pinterest-skill (15A, MIT); tylerprogramming/claude-skills pinterest-writer (15B, license not stated — check before reuse); ArnavPuri/designskills social-media-graphic (15C, MIT); varuntyagi83/content-image-suite infographic-generator (15D, Proprietary — approach only); marketersalam-ux/pin-maker-free (15E, MIT); pinforge PyPI (15F, MIT); eachlabs/skills pinterest-pin-generation (15G, paid API, license not shown); anthropics/skills canvas-design (15H); kubitt/cases-agents pin-publisher (15I).
