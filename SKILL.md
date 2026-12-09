@@ -2,7 +2,7 @@
 
 Creative Design & Motion Engine for Aseem — Pinterest-level graphic design, method.ac design principles, ASCII art, and Alight Motion XML. Built Dec 7, 2026 from Doom's Creative Design training (first prompt, 4 levels, Dec 6–7; second email, 4 missing modules, Dec 7). Aseem ordered this skill explicitly on Dec 7, 11:12 IST. ASCII section deepened Dec 7, 15:46 IST from the ascii-art deep training (merged back in at his order). Source-image-first redo Dec 7, 16:13 IST: the source image is the style unlock, and pixxer chooses the style that suits it — it does not wait to be told one.
 
-Use this skill whenever Aseem asks for a Pinterest pin, wallpaper, poster, reel visual, moodboard, ASCII art, or an Alight Motion preset / XML. Apply its rules directly; do not re-derive them from scratch.
+Use this skill whenever Aseem asks for a Pinterest pin, wallpaper, poster, reel visual, moodboard, ASCII art, or an Alight Motion preset / XML. Apply its rules directly; do not re-derive them from scratch. Dec 9, 2026 integration: methods from public GitHub skills were folded in (Sections 7–13), in pixxer's own words, with a source credit per section — nothing copied verbatim in full.
 
 ## Core rule
 
@@ -520,6 +520,274 @@ One line per genre: look + title formula + description formula + example.
 - [ ] Fresh copy per pin, even for the same link; link matches the pin exactly.
 - [ ] Title/description use the genre's formula from the map above, with that genre's example as the check.
 
+## 7. Pinterest pipeline — ship the batch, not one pin
+
+Source: `social-media-skills/pinterest-skill` (MIT, 0 stars, very new, Nov 2026). Pixxer designs the pin; this section ships it. A pin is a search result, not a post — its job is the save + outbound click, and it lives ~4 months, so treat it as an asset, not a post.
+
+### The batch
+
+- One page + your own photos → 3–5 genuinely different pins per page, each with its own picture. A colour swap is NOT fresh.
+- Six layouts at 1000×1500: photo, split, grid, big-number fact, list, photo-only. Video pins from your clip/photos at 2:3 or 9:16, opening on the strongest frame.
+- Workflow: read the page (final URL, headings, images) → plan distinct angles → render at 2× then scale down, fit the headline to its box, balance line lengths → write copy (Section 6) → check (below) → preview the batch in a home-feed mock at real size → schedule only after one clear yes → log every pin so a picture is never re-pinned to the same page.
+
+### Copy rules (pipeline version)
+
+- Search phrase first in every title; only ~40 chars show in the feed. Title ≤100 chars, description ≤800 (point in the first 500), alt text ≤500.
+- No hashtags — dead on Pinterest. Link must be the page's final https URL — no shorteners or redirects.
+- Pin → Board → Page must match: long clicks rank, bounces punish. Disclose AI imagery. Never fabricate engagement numbers.
+
+### Spam-pattern checks — run before scheduling
+
+- No look-alike pins for one page. No re-upload of an already-pinned picture (tracking params do not make it new).
+- No one page to several boards in one day. ~1 pin/day/account. New pins for one page a week apart.
+- Seasonal pins 90–45 days ahead.
+
+### Scheduling and learning
+
+- Schedule via WoopSocial (its approved Pinterest app, so pins are public from the start; free plan = 2 social accounts). WoopSocial does **not** send alt text — paste it manually in Pinterest after publishing.
+- Needs a Pinterest business account with the website claimed; local Python 3.9+ and Pillow for the original scripts; no AI image generation, no Pinterest developer app needed.
+- Judge only from day 30, ranked by outbound clicks per 1,000 impressions, then saves, vs your own pins — never vs other people's.
+
+### Worked example
+
+One blog page, "Linen shirts for slow mornings": pin 1 photo layout (hero photo, headline "Linen, Worn Soft"), pin 2 split layout (photo left, "3 easy outfits" right), pin 3 list layout ("3 shirts, one slow morning"), pin 4 big-number ("3 outfits"), pin 5 photo-only (texture close-up). Same link, five different pictures, five fresh titles/descriptions, scheduled a week apart, ~1/day.
+
+### Section 7 checklist
+
+- [ ] 3–5 pins per page, each a different picture and layout, not a colour swap.
+- [ ] Title/description/alt text written, link is the final https URL, no hashtags.
+- [ ] Spam checks pass: no look-alikes, no re-uploads, no same page to several boards in one day.
+- [ ] Batch previewed at real feed size; scheduled only after one clear yes; judged from day 30 by clicks per 1,000 impressions.
+
+## 8. Pin briefs and short-form video — SAVED, EDITS, and the hook
+
+Sources: `social-media-skills/skills` — `pinterest-pin-design`, `capcut`, `reels-script` (MIT, 529 stars). These are planning/briefing skills: the agent plans and writes the brief, a human or an image tool renders the raster, the human executes the edit in CapCut.
+
+### SAVED — the pin design brief (pinterest-pin-design)
+
+- **S — Stop the scroll:** 1000×1500, 2:3 mandatory (other ratios get penalised/cropped); one focal point; lifestyle/in-context imagery beats product-on-white; parseable at ~236px feed width.
+- **A — Anchor the keyword overlay:** the Pinterest-SEO keyword rendered large on the image (Pinterest OCR-reads it); ≤~6 words, bold, high contrast, readable at ~236px, top-third or centre; not a caption duplicate.
+- **V — Visual brand system:** consistent template family (fonts/palette/layout); subtle logo/URL, **never bottom-right** — Pinterest's own icons cover that corner.
+- **E — Every URL gets fresh variants:** 3–5 visually distinct designs per destination (Section 7); fresh pins drive ~90% of Pinterest website traffic.
+- **D — Decide the format + hand off:** static pin = traffic workhorse (has the link); video pin 9:16, 6–15s = engagement; multi-slide/idea-style = awareness (historically no outbound link); board covers set the shelf aesthetic.
+
+### EDITS — the CapCut edit plan (capcut)
+
+- **E — Edit to the script:** load the beats; cut everything not in them; hook lands in the first seconds; last cut is the loop.
+- **D — Drive the pace:** visual change every ~2–4s (jump cuts, punch-ins/keyframes, B-roll, text pops); beat-sync; scrub-test for dead stretches.
+- **I — Ink the captions:** auto-captions + a mandatory accuracy pass (a wrong claim in a caption is a published error); style once, save the preset; sound-off first; SRT/VTT export when the copy travels.
+- **T — Tighten sound + effects (the license gate):** license-check music BEFORE export — "Commercial use" tracks are reported cleared for TikTok/CapCut only; use platform-native audio, licensed tracks, or AI music; effects sparingly.
+- **S — Ship safe + to spec:** right resolution/fps per destination; ToS hygiene (client/NDA work local-only, never synced); likeness/AI disclosure; export → schedule.
+
+CapCut caveats, from the source skill: its June 2025 ToS grants ByteDance a perpetual, transferable, sublicensable licence to anything uploaded/synced (you keep copyright — it is a licence, not ownership). Free-library assets are personal-use only. Features migrate behind Pro over time — check the tier **before** building, or export may hit a paywall. **CapCut is banned in India since 2020** (stated in the skill) — plan the edit in CapCut's terms, execute it in an app Aseem can actually use (Alight Motion / AntiGem route, Section 4–5).
+
+### Reels basics (reels-script)
+
+- Reels are the discovery engine; most reach comes from non-followers. Hook window ~3s — verbal + on-screen text + striking first frame, layered, no intro/logo/"hey guys".
+- Write the **muted version first** (most watch on mute). Watch-through is the top signal; sends-per-reach (DM shares) count ~3–5× likes for new reach.
+- Length sweet spot ~15–35s, up to ~90s for tutorials. Front-load value, open a loop early, visual change every ~2–4s, engineer a loop/rewatch trigger. Plan the grid-safe cover frame — it cannot be edited after publish.
+- Output is a production doc: shot – on-screen text – spoken – audio – timing. The hook must be true — bait-and-switch creates a mid-video retention cliff.
+- Hook-writer / caption-writer specifics were **not** verified from the source (their SKILL.md files could not be opened directly) — only that they exist as "first line / first 3 seconds" and "captions for any platform". Do not quote rules from them.
+
+### Worked example
+
+Reel "3 linen outfits": hook in 3s — on-screen "3 shirts. One slow morning." + the terracotta wall in frame, muted-readable. Beats: outfit 1 (0–8s), outfit 2 (8–16s), outfit 3 (16–24s), loop cut back to the wall (24–25s). Visual change every 2–4s, captions checked word-for-word, music license-checked before export.
+
+### Section 8 checklist
+
+- [ ] Pin brief passes SAVED: 2:3, one focal point, keyword overlay ≤6 words readable at 236px, logo never bottom-right, 3–5 fresh variants per URL.
+- [ ] Edit plan passes EDITS: cut to the script, pace 2–4s, captions accuracy-checked, music licensed before export, ship to spec.
+- [ ] Reel hook lands in 3s, muted version works, loop/rewatch trigger planned, cover frame is grid-safe.
+
+## 9. Measure a reference — reverse-engineer, then score the rebuild
+
+Sources: `musknguyen-dev/rea-edit-media` (MIT, 0 stars, 1 commit, Dec 5 2026 — brand-new, unproven) and `NiazMorshed2007/reanimate` (MIT, 3,639 stars). Method, in both: measure, look, then name — never name a style before the frames are read.
+
+### The loop
+
+1. **Record** the reference: video + numbered frames at a fixed viewport/fps; for web animation, a headless browser at fixed viewport/fps, every CSS/Web Animations API animation found, per-frame position of tracked elements. Login-walled pages, YouTube and Loom cannot be recorded directly — hand it a screen recording.
+2. **Spec:** one row per element per property — start, duration, from → to, easing, stagger. A row with "?" means the frames have not been read yet.
+3. **Build** in the project's existing stack (CSS, Framer Motion, GSAP, three.js for web; CapCut / Premiere / After Effects / DaVinci / Final Cut / Alight Motion / VN / InShot / ffmpeg for video) — never introduce a new animation library for one rebuild.
+4. **Verify:** film the copy the same way, compare timing/easing/pixels, produce side-by-side sheets.
+5. **Repeat:** fix the biggest difference, re-film; usually 2–5 rounds. After 5, list residuals with reasons — never silently lower the threshold.
+
+### What to measure (rea-edit-media, video/reel)
+
+- **Music map:** tempo + beat grid, bass-weighted onsets, sections/breaks, drops located to ~5 ms with the exact frame at 24/25/30/60 fps, plus gap/riser lead-in.
+- **Picture events:** cuts (including cuts hidden behind an effect), white flashes, inverted frames/strobes, cuts to black, dips/fades — each with offset from the nearest hit (ms) and beat index.
+- **Motion:** per shot — push-in/pull-out, pan/tilt, shake, beat-synced zoom punches.
+- **Colour:** blacks/mids/highlights, saturation, temperature/tint, crushed/clipped share per shot; compare vs your footage for slider directions; export the grade as a **.cube LUT**.
+- **Text:** every line frame-accurate in/out, position, entry/exit animation (typewriter/wipe/pop/slide/fade), colour/stroke/shadow/box, font matched against bundled Google Fonts, WCAG contrast with concrete fixes; separate edit overlays from signs in the footage.
+
+### Scoring the rebuild (rea-edit-media, target 85/100)
+
+Events 30 (full points within half a frame, zero beyond 150 ms) · colour 20 · music 15 (accents within one frame of a real hit; every accented drop hit on its frame) · text 15 · motion 10 · pacing 10 · optional footage 15 (same-footage bonus). The report is a ranked "fix first" list, e.g. "nothing happens on the drop at 4.336s — put the cut there".
+
+### Fidelity levels (reanimate, web animation)
+
+- **Motion-faithful** (default): trigger, order, stagger, timing ±80 ms, easing family, distance; the look may differ.
+- **Pixel-faithful:** adds fonts/sizes/colours/spacing/assets; ≤2% mean pixel mismatch.
+- **Mixed:** cloned parts at one level, additions kept separate.
+- Springs are fitted from overshoot/settle time, not read from source. A different fallback font changes every pixel in pixel-faithful mode.
+
+### Limits — say them plainly
+
+- rea-edit-media is a **desktop Python CLI** (Python 3.10+, ffmpeg, yt-dlp, numpy, Pillow, RapidOCR) — **not proven on Aseem's phone / AntiGem**. Its self-test renders a 10s synthetic edit with known ground truth (currently 16/16). Mirror effects with off-centre axis, masks, PiP and speed ramps are **not** detected. Colour score cannot reach 100 with different footage.
+- reanimate needs Bun 1.1+ on macOS/Linux (Windows untested); first run installs static ffmpeg + Playwright Chromium (~250 MB). Workers' own clocks run real-time; canvases inside iframes need the iframe's own URL.
+- Responsible use: learn/recreate a *style* with your own footage — do not re-upload someone else's reel, and downloaded music is usually copyrighted.
+
+### Worked example
+
+Reference reel, drop at 4.336s: measure — cut lands 120 ms after the drop, white flash on the beat, zoom punch in. Rebuild in Alight Motion: beat marker at 4.336s, cut on the frame, flash layer, zoom keyframes (Section 4). Score: events lost points (cut 120 ms late — beyond half a frame, within 150 ms), fix-first item is "move the cut to the drop frame". Re-film, re-score.
+
+### Section 9 checklist
+
+- [ ] Reference recorded at a fixed viewport/fps; spec written as one row per element per property before any building.
+- [ ] Beat map, picture events, motion, colour, and text all measured — not guessed from watching once.
+- [ ] Rebuild scored 0–100 with a ranked fix-first list; fix the biggest difference, re-film, repeat (max 5 rounds, then list residuals).
+- [ ] Style recreated with Aseem's own footage; nothing re-uploaded, music rights checked.
+
+## 10. Design anchors — pick one, commit to its tokens
+
+Source: `Ilm-Alan/frontend-design` (MIT, 217 stars). Eight aesthetic anchors, each locking palette/typography/texture to specific tokens. For pins and posters, use the anchor as the style choice (Section 0 decision rule) — the anchor's tokens replace guessing.
+
+### The rule
+
+- Before any work: state the problem in one sentence → **pick exactly one anchor**, biased toward *unexpected* pairings (e.g. Swiss punk label, Brutalist luxury watchmaker, Aurora tax app) — safe pairings produce generic work.
+- Define **one memorable differentiator** in one sentence (a signature interaction, typographic gesture, or layout motif); it must be visible in the output.
+- **Match the anchor's tokens exactly** — picking Swiss means white + sans + grid, not "some flavour of clean". Hybridising ("Swiss with a Brutalist edge") is a category error.
+- **Content discipline:** every on-screen string must name real information or be authored content that knows what it is. Forbidden: fabricated data posing as real, filler labels (mono-caps subtitles, `//` kickers), themed replacement of standard UI copy, unicode glyphs as icons, AI-slop register (twee subcopy, synth-sci-fi status strips).
+- Pre-ship check: unexpected pairing? Token fidelity? Content discipline? Differentiator visible? Hybrid resisted?
+
+### The 8 anchors (tokens, condensed)
+
+- **Swiss:** pure white #FFFFFF/#F7F7F8, Akzidenz/Helvetica Neue/Söhne, one accent (Swiss Red #E4002B / International Orange / Yves Klein Blue), visible grid/hairlines, left-aligned, numerals as composition. Breaks if: the grid is hidden, or a second accent appears.
+- **Industrial:** pitch black #000000/#0B0C0A, IBM Plex Mono/JetBrains Mono/Berkeley Mono throughout, one semantic signal colour (green/red/amber/acid lime), flat 1px borders, tabular numerics.
+- **Brutalist:** pure primaries only (#FF0000/#0000FF/#FFFF00/#000/#FFF, 2–3 competing), system fonts only (Times/Helvetica/Courier), hard offset shadows `8px 8px 0 #000`, native unstyled browser controls, crushed margins. (See also Section 1A — same spirit, token-level here.)
+- **Aurora Maximalism:** dark saturated gradient (violet #5D34D0 → magenta #FF006E → cyan #00F0FF), Inter/PP Neue Machina/Sharp Grotesk at 15–25vw display, mesh-gradient surface, neon glow, spring-physics + scroll parallax motion.
+- **Chaotic Maximalism:** clashing pastels + neons together, 3+ colliding typefaces, patterns on every surface (squiggles/dots/zigzags/checker), oversized display.
+- **Retro-Futuristic:** pitch black #0A0014/deep navy-black, period fonts (VT323, Orbitron, Space Mono, Monoton, Press Start 2P), neon pair (magenta+cyan or phosphor green+amber), CRT scanlines and/or chromatic aberration.
+- **Organic:** earth tones (sage/clay/terracotta/ochre/moss; light = sand/oat — **never cream**), humanist serif or warm sans (Fraunces restricted to this anchor only), rounded corners 16–32px, grain 1–3% via SVG feTurbulence, gentle 300–500ms ease.
+- **Lo-Fi:** paper-yellow #E8E0C0/#EDE4CF (more saturated than cream), mixed system fonts colliding, elements rotated 2–8°, halftone dot transitions, Risograph misregistration (2–4px RGB offset), tape/staple/torn-edge SVG elements.
+
+Caveat: several named fonts are commercial/uncommon (Akzidenz, Söhne, PP Neue Machina, Sharp Grotesk) — availability/licensing is not addressed in the source skill; substitute a free grotesk/mono and say so.
+
+### Worked example
+
+Brief: a luxury watchmaker pin, unexpected pairing — **Brutalist anchor**. Tokens: white, black, one red #FF0000, Times for the price, Helvetica for the name, hard offset shadow on the watch cut-out, crushed margins, no gradient. Differentiator: the price set in Times at 120px, cropped by the top edge. Content discipline: real price, real model name, nothing fabricated.
+
+### Section 10 checklist
+
+- [ ] One anchor picked, stated in one sentence, with an unexpected pairing where the brief allows it.
+- [ ] Tokens matched exactly — palette, type, texture, radius/shadow — no hybridising.
+- [ ] One visible differentiator. Content discipline holds (no fabricated data, no filler labels).
+
+## 11. Design Contract — no building before the contract
+
+Source: `Fast4gc/craft-ui` (MIT, 1 star, 11 commits, Nov 2026 — very new/small; README in Portuguese, translated). Its rule, adapted from web builds to pins: **no building before a written Design Contract**. This sits between Section 0 (Design DNA) and Sections 1–6 (the build).
+
+### The contract, in order
+
+1. **Discover, in parallel, and write nothing yet.** (a) Product/site brief: what it is, who it is for, real copy, existing tokens — ~80 words. (b) Reference reading: Style DNA **only from references actually seen** — palette, typography, radii, shadows, density, grid, motion, mapped by image region. (c) Minimum extra work: the fewest extra steps/skills needed; terse by default (1–3 lines, ~35 words) vs full when Aseem asks for depth.
+2. **Write the contract.** Merges (a)+(b)+(c); every section has a job, a source, and real content; every token/copy line cites its source; unknowns are marked, never invented; conflicts resolved by **one consolidated question (max 3 items)**. If a material fact is still unknown, ask and stop — do not guess it into the contract.
+3. **Plan:** tokens + ASCII wireframe + real copy/data bank + the one motion moment with its trigger and reason.
+4. **Build** in the chosen style (Sections 1–6), tokens as variables, real fonts with real fallbacks.
+5. **Verify:** side-by-side vs the reference + the brief, at all sizes the pin will be seen (feed ~236px, opened pin, phone wallpaper); fix the largest visible difference first. One correction round when terse, up to three when full.
+
+### Pattern transfer
+
+**Tokens are portable, composition is not.** A hero pattern is adopted only with evidence from both the product (a) *and* the request (b); reject it if it would also fit an unrelated product. Recreate patterns, never assets — many Pinterest references point to commercial UI kits; never reuse logos/illustrations/brand names/exact copy. If a look hurts usability (low contrast, tiny type), keep the mood and fix the problem.
+
+### Anti-slop
+
+Each section must answer: what question does it answer, where did it come from, what real content does it hold. Reject: empty mid-page bands, random section piles, placeholder text, default gradients, identical cards, fade-up on every section, wrong language. **One memorable motion, not fade-up on everything.** Definition of done: real content, visual fidelity, responsive at all sizes, WCAG AA, clean handoff.
+
+### Worked example
+
+Brief: linen fashion pin (Section 0 source). Contract: tokens cream #F7EFE3 / ink #2B2118 / terracotta #B4552D (from the source image, cited), Fraunces + Inter (from the Editorial anchor, Section 10), one motion moment — the pull quote fading in like a page turning, triggered on open, because the pin must tell a story. Unknown marked: the shirt price — asked, not invented. Build, then verify side-by-side at 236px feed width: the headline still reads, the terracotta kicker still shows.
+
+### Section 11 checklist
+
+- [ ] Contract written before building: brief + Style DNA from seen references only + minimum extra work, every token cited, unknowns marked.
+- [ ] One consolidated question (max 3 items) if anything conflicts; stop if a material fact is unknown.
+- [ ] Pattern transfer checked: tokens portable, composition earned by both brief and reference.
+- [ ] Verified side-by-side at feed size and full size; largest visible difference fixed first.
+
+## 12. Alight Motion XML — deep rules (extends Section 4)
+
+Source: `boiniArun2006/alight-motion-xml-schema` (9 stars; **license unclear — repo metadata says NOASSERTION, README says the docs are MIT; treat as unclear and do not copy its text, only its rules**). Reverse-engineered from Alight Motion 5.0.273; newer versions may drift. Section 4 stays the minimal valid example; this section is the depth behind it.
+
+### Mental model
+
+Three nested schemas: `<scene>` (the project file you generate) references `<effect>` and `<shape>` definitions. Default to scene XML, compose built-in effects/shapes, never author new effect/shape definitions unless nothing fits. Catalogued in the source: 315 effects, 20 shapes, 13 preset packs, 26 shared GLSL shaders, 29 blend modes, 9 easing classes, 12 effect categories (blur, color, distort, procedural, 3d, transform, drawing, matte, opacity, repeat, text, other).
+
+### Pre-flight checklist (stop and ask if anything is unknown)
+
+Canvas + export dims, FPS (30 safe), total duration ms, background colour, layer list in z-order with type/start/end/fill/position, keyframes + easing per animated property, text content/font/size/wrap/alignment, palette 3–5 colours, one font family, one easing family.
+
+### Generation order
+
+Lock the brief → pick palette → pick easing family → storyboard the timeline (4–6 beats of 3–5s per 20s scene) → compute normalised keyframe times → verify canvas positioning → write XML → self-review → validate → sanity-check values. Complex scenes in passes (static layout → timing → opacity keyframes → transform keyframes → effects → easings), validating each pass.
+
+### Hard rules
+
+- Colours are **alpha-first `#AARRGGBB`** (opposite of CSS `#RRGGBBAA`): opaque orange `#FFFF8800`, 50% white `#80FFFFFF`, opaque black `#FF000000`; 8 hex digits, UPPERCASE, `FF` prefix = fully opaque.
+- Keyframes: `t` **strictly increasing** within a `<property>`, first `t="0.000000"`, last `t="1.000000"`, `t` **normalised** to the layer's startTime–endTime window (`t = (ms − startTime)/(endTime − startTime)`), 6 decimal places; never mix `value="…"` and `<kf>` children on one property; never leave a property empty; `t` never outside [0, 1].
+- **Two time systems — the #1 silent bug:** scene `totalTime`, layer `startTime`/`endTime`, bookmarks = **milliseconds**; `<kf t>` = **normalised 0–1**.
+- Layers: `startTime < endTime`, both ms, never beyond scene `totalTime`; scene child order = `<media>` → `<bookmark>` → layers; within a layer: `<transform>` → fill → `<blendMode>` → `<content>` (text only) → `<path>` → `<property>`/`<effect>`; document order = z-order (later = on top).
+- References: shapes as short name `s=".rect"` (never the full ID); effects as full reverse-DNS `<effect id="com.alightcreative.effects.<name>">`; **never invent a shape/effect ID or a param name** — check the catalog; property `type` must match its definition (spinner/slider→float, switch→bool 0/1, point→vec2, color→color, selector→float, int→int; location/scale→vec2, rotation/opacity→float).
+- Easing: `e` on a `<kf>` is the curve **into the next** keyframe (last kf's `e` ignored); omitted = linear; `cubicBezier x1 y1 x2 y2` (CSS-identical), e.g. ease-in-out `0.42 0.0 0.58 1.0`, ease-out `0.0 0.0 0.58 1.0`, overshoot `0.34 1.56 0.64 1.0`; one consistent easing family per scene.
+- XML hygiene: `<?xml version='1.0' encoding='UTF-8' ?>` (single quotes = AM convention), all attributes quoted, `&` as `&amp;` (e.g. `font="googlefonts?name=Roboto&amp;weight=400"`), no trailing content after the root close.
+- Style guide (from the source): max 4 colours/scene, no neon/pure primaries, ≥7:1 text contrast, one font family, ≤3 font sizes, ≤6 visible layers, ≤2 effects/layer, animations 400–3000 ms, holds ≥500 ms, 30–50% negative space, text wrapWidth ≤ canvas − 2×80px margin, no text overlap in time AND space.
+
+### Validation
+
+Validate before delivering (`tools/validate_xml.py --type=scene your-file.xml` in the source repo) and fix all errors. The validator catches structural errors only, not semantic ones — the most reliable test is still importing the XML into Alight Motion on a real device (Section 4 caveat stands: import not yet verified on Aseem's phone).
+
+### Worked example
+
+The Section 4 minimal example ("DOOM — Kinetic Title") re-checked against these rules: headline keyframes t 0.000000 → 1.000000 strictly increasing, colours #FF-prefixed, one easing family (cubicBezier power4.out), layers in z-order background → border → headline → meta-label, totalTime 2000 ms with keyframe `t` normalised, not in ms. A file that wrote `t="2000"` for a keyframe would fail the two-time-systems rule — that is the bug to watch for.
+
+### Section 12 checklist
+
+- [ ] Pre-flight done: dims, fps, duration, layers in z-order, keyframes + easing per property, palette, one font, one easing family.
+- [ ] Colours #AARRGGBB uppercase; `t` strictly increasing 0→1, 6 decimals; ms and normalised time never mixed.
+- [ ] No invented shape/effect/param IDs; property types match their definitions; one easing family per scene.
+- [ ] XML validated, then imported on a real device and checked layers → text → fonts → effects → media → keyframes → timing.
+
+## 13. Animated ASCII (extends Section 3)
+
+Source: `ckorhonen/claude-skills` — `ascii-pixel-art` (MIT, repo 37 stars). Section 3 is plain-text ASCII; this section is its animated HTML output — an option, not the default.
+
+### The 7-step pipeline
+
+1. **Load/resize:** image to RGB, 900px wide, LANCZOS downscale.
+2. **Blurred background:** Gaussian blur radius 14, darken ×0.65, desaturate 50% (blend with luminance greyscale), pixelate (BOX downscale + NEAREST upscale) — an atmospheric base layer.
+3. **Subject detection:** `rembg` alpha mask; subject if mask mean > 0.25. **Critical rule: mask ONLY, no luminance supplement** — a bright background must not get ASCII characters.
+4. **Pixel grid overlay:** white boxes at 24px intervals, 5% opacity, subject cells only (static layer).
+5. **Character grid:** cell 11×14px; per-cell average RGB + luminance. Subject cells get a char from the density ramp with colour normalised (brightest channel → 255, hue preserved); background cells get `.` in dark blue (40, 65, 100).
+6. **Composite:** 3 layers in one wrapper div — base64 blurred background, pixel-grid canvas, ASCII canvas.
+7. **Animate (JS):** sine-wave pulse on bright subject cells; diagonal shine sweep; random flicker (0.25% chance per cell, 2–8 frames); hover ripple (cyan glow within 8 cells); character scatter on hover within 2 cells; dynamic glow (`shadowBlur` scales with luminance + pulse); background dots at 30% opacity.
+
+Ramp used: `@#S08Xox+=;:-,. ` (inverted luminance, dark→light). Output: a single HTML file, no external deps, ~500KB–2MB, 60fps canvas animation, mouse-responsive.
+
+### Limits — use it only where it fits
+
+- Heavy processing (5–15s per image) — not for performance-critical use; visual-effects-only, not for accessibility-paramount output.
+- Needs a clear subject — best for portraits/people/distinct objects; avoid landscapes, abstract patterns, busy backgrounds.
+- Output is always animated HTML (no static mode). A v2 variant with a neutral grey background exists in the same repo.
+- Prereqs: `pip install pillow rembg numpy`; Python 3.7+; ~500MB RAM; rembg model auto-downloads (~180MB).
+
+### Worked example
+
+Portrait from Section 3 (120 wide, Bourke 70, Floyd–Steinberg) as an animated page: blurred pixelated background from the same photo, subject mask only on the face/hair, character grid 11×14px, pulse on the bright cheek cells, diagonal sweep every few seconds, hover ripple over the eyes. Same source, same polarity rule (Section 3) — the animation is a layer on top, not a different mapping.
+
+### Section 13 checklist
+
+- [ ] Clear subject present (portrait/object); mask-only detection, no luminance supplement.
+- [ ] Polarity, luminance, width, ramp and dithering from Section 3 still applied — animation does not replace them.
+- [ ] Output is HTML, stated as such; static/plain-text version offered separately if the destination needs it.
+
 ## Sources
 
 - method.ac games: type.method.ac (Kern Type), shape.method.ac (Shape Type), color.method.ac (Color Game), bezier.method.ac (Bézier Game), boolean.method.ac (Boolean Game).
@@ -529,4 +797,5 @@ One line per genre: look + title formula + description formula + example.
 - Brutalist / Swiss: Webflow brutalism guide, Agence Wagner guide, Swiss grid references.
 - Alight Motion: alightmotionsapp.org XML guide; real exported Alight Motion XML files (4.0–5.0, Android).
 - Source image first: PhotoGenerAI style-reference guide (photogenerai.com), Vynoe image-to-prompt guide (vynoe.com), Lov Visual Clone Design DNA extractor (skillmd.com), Studio Matrx palettes-from-inspiration (studiomatrx.org), FreeAcademy style/mood/artistic reference (freeacademy.ai), Midjourney --sref / --sw via reupload.io.
+- GitHub skills integrated Dec 9, 2026 (methods in pixxer's own words, with credit per section; nothing copied verbatim in full): social-media-skills/pinterest-skill (Section 7, MIT); social-media-skills/skills — pinterest-pin-design, capcut, reels-script (Section 8, MIT); musknguyen-dev/rea-edit-media (Section 9, MIT); NiazMorshed2007/reanimate (Section 9, MIT); Ilm-Alan/frontend-design (Section 10, MIT); Fast4gc/craft-ui (Section 11, MIT); boiniArun2006/alight-motion-xml-schema (Section 12, license unclear — NOASSERTION vs MIT in README, rules only, no text copied); ckorhonen/claude-skills ascii-pixel-art (Section 13, MIT).
 - Training logs: `~/workspace/goals/creative-design-training-for-doom/hidden_files/training-log.md`, `training-log-2.md`, `training-log-ascii.md` (deep ASCII training; source skill `~/workspace/custom-skills/ascii-art/`), `training-log-pinterest-genres.md`, and `training-log-source-image.md` (source-image-first redo, Dec 7, 16:13 IST).
