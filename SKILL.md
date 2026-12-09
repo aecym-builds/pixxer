@@ -889,6 +889,104 @@ Fit the image to 1000×1500, draw a semi-transparent dark band across the bottom
 - [ ] Checks from 15A passed; batch previewed at real feed size; one pin a day, judged from day 30.
 - [ ] Paid/proprietary routes flagged as such (eachlabs, content-image-suite) — never presented as free.
 
+## 16. Desi design language — density with discipline
+
+Source: desi design language training, Dec 9, 2026 (full log: `training-log-desi-design-language.md`, synthesised from `training-log-indian-creators.md`, `training-log-indian-edits.md`, `training-log-tfi-actor-pins.md`, and pixxer §14). Actors, films, pins and edits were examples only — the goal is the language underneath them, so Doom can recognise it, speak it, and build in it without copying any one actor, film, or pin. Aseem approved it Dec 9 ("Everything").
+
+One sentence: desi design is density with discipline — full saturation, type that is itself the picture, one cultural motif repeated until it is the brand, and a feeling (rasa) chosen first, with hierarchy from size and saturation, never from emptiness. It is a language, not a look: the same language can speak festival, wedding, food, chai, truck, Bollywood, or a quiet storybook — the vocabulary stays, the sentence changes.
+
+### 16A. Colour as meaning
+
+- Colour is meaning first, decoration second. Saffron = auspicious / sacred / kingship, vermilion / Bengal red = energy / rage / celebration, marigold / turmeric = warmth / harvest / festival, gold = prosperity / divinity, green = fertility / freshness, pink = joy / youth, deep blue = depth / night / Krishna, ivory / cream = the ground that lets the rest shout.
+- Colour is ritual code, not mood-board taste. Saffron+gold on a wedding card means blessing, on a food pin means richness, on a festival pin means Diwali. Change the context, keep the code.
+- Hot-and-cool contrast, held deliberately: magenta against turquoise, saffron against blue, vermilion against teal — unified with gold, never softened by it. One cool tone maximum in a festival palette; the rest is warm.
+- Ratio 60/30/10 — one ground (60%, usually warm ivory/cream or a deep saturated ground), one lead colour (30%), one shock accent (10%). Never 5–8 equal colours.
+- Grounds are warm and full, never cold blue-grey, never pure black as a fill (except a truck bumper strip or a mass poster), never white-space minimalism dressed as "Indian".
+- Palettes, exact: Festive — ivory #fff8e7, vermilion #e63946, saffron #ff9f1c, gold #d4af37, royal violet #7b2d8e, peacock teal #2a9d8f. Desi aesthetic — Marigold Red #CB2F10, Haveli Brick #B25E1C, Turmeric #F2B330, Jaipur Pink #C75B5E, Jodhpur Blue #2F4E86, Ghee Cream #F2D79B; neutrals Warm Cream #F5ECE1, Deep Brown-Black #3A1207. Truck art — marigold yellow #F2B705 ground, vermilion #D7261E, parrot green #00843D, cobalt #0A4DA2, adjoining blocks, body copy only on cream cartouches. Bollywood poster — Bengal red #b3121b, saffron #f28c1c, yellow #ffd23f, royal blue #1b6fa8, skin #e8a07f, near-black #1a1418, every hue at maximum. Kitsch — hot pink #ec1e79, yellow #ffcc00, teal #00a3a6, orange #f26522, green #3aa845, ink #151515.
+- Regional, not singular: a Rajasthani truck, a Bengali sweet-shop sign, a Tamil temple and a Himalayan mural are different colour languages. Pick one region's system per piece; do not mix all of India into one pin.
+- Worked example — colour, picture pin: a wedding mehndi pin. Ground: henna reddish-brown / deep maroon stain, 60%. Lead: gold #d4af37, 30% — paisley and peacock in gold line. Accent: green #00843D, 10% — one green bangle, one green leaf in the mandala. The colour says "wedding, blessing, prosperity" before a single word is read. Swapped to pastel mint + blush, it would still be a wedding pin — but it would stop being a desi wedding pin.
+
+### 16B. Type as picture
+
+- The word IS the picture. One huge Devanagari or Latin word, big enough to read from 30 paces, carries the pin. The headline is not a label on the image — it is the image.
+- One Devanagari display face + one clean Latin sans. Never two decorative Devanagari faces fighting. Give each font one job.
+- Hindi + English on the same pin is the norm: the Hindi word is the picture, the English is the small caption. Decide once which language leads and apply it everywhere.
+- Bilingual sizing: set Devanagari at 110–120% of the English point size, and ~1.5× the leading English alone would use. Devanagari hangs from the shirorekha, with matras above and below the base, so at the same point size it looks smaller and busier. Same weight for both lines when they carry the same message. Same colour for both languages — colour signals zone/category, not language.
+- Syllables, not letters: Devanagari letters change form inside clusters (reph, below-base forms, half forms). Space after each syllable; the joined letters stay joined. Never stack letter by letter — that breaks syllables. Never use legacy-encoded Hindi fonts (Kruti Dev style) — they break when files are opened elsewhere. Check matras and conjuncts in the final file, with a fluent reader.
+- Which face, when: festival / film / cinematic — Yatra One, Samarkan, AMS Ganesha, AMS Aakash, AMS Adiyogi. Editorial / publication — AMS Shikha, Rozha One, Tiro Devanagari Hindi. Authority / hoarding / sport — Khand, Brahmos, Teko Bold. Dramatic / poster — Koyla. Warm / handwritten / quote — Kalam, Amita, Tillana, Modak (1–2 loud words only), Alkatra. One family for both scripts (safest) — Poppins, Mukta, Hind, Noto Sans/Serif Devanagari. Truck / signboard — Rozha One display (white on blue/red, black on yellow, hard 3–4px ink offset shadow), Hind Vadodara 700 for plaques, Mukta 500/700 for body, body only on a cream cartouche.
+- Hand-painted, not typeset, when the voice is street: truck-art lettering, shopfront signboard lettering, hand-drawn 3D title logos with extruded + drop-shadowed capitals. The imperfection is the authenticity — but the spelling must be right.
+- Hinglish is a language, not a mistake: "चाय लवर", "Horn OK Please". Use the Hindi people actually say in conversation, not a Sanskritised literal translation. Check puns before printing — several famous ones are vulgar double entendres, and sacred words must never sit on jokes or products.
+- Worked example — type, picture pin: a chai pin, "चाय लवर". The Hindi word is the picture — Yatra One, huge, marigold #F2B330 on Bengal red #B3121B, cropped by the top edge. English caption underneath, small, in Poppins: "cutting chai, full feelings" — same family, same weight, ~85% of the Hindi size, so the two lines look like one design. No second decorative Devanagari face. A reader who knows no Hindi still gets the pin from the colour + the chai glass photo below; a reader who knows Hindi gets the joke first.
+
+### 16C. Graphics — one motif, repeated until it is the brand
+
+- Pick ONE motif per piece and repeat it: mandala, paisley, jaali, truck art, hand-painted signboard, diya, marigold, peacock, lotus, elephant. Three motifs competing is clutter; one motif repeated is a brand.
+- Motifs carry meaning, they are not abstract ornament. Lotus = awakening, peacock = beauty/grace, paisley (boteh) = fertility/life, elephant = strength/blessing, mandala = wholeness, diya = light over darkness, marigold = festival/offering. Name the meaning before you place the motif; if you cannot name it, do not use it.
+- Pattern fills the surface at several scales at once, inside layered borders. A mandala card, a paisley frame, a jaali fill — ornament may fill and overlap. Density is deliberate. The Western rule "one accent, lots of white" is inverted: the ground is warm and full, the ornament is generous, hierarchy comes from size + saturation, not emptiness.
+- The street is the source: hand-painted shop signs in multiple scripts, truck tails, auto-rickshaws, cutting-chai glasses, nimbu-mirchi charms, old film stills. Choose one everyday icon every urban Indian recognises and make it the whole picture. Redraw it, do not reproduce it — turn the painted original into a clean, flat, saturated graphic.
+- Bollywood poster grammar, as a graphic system (not a film system): monumental faces bursting diagonally, floating heads stacked by rank, no frames, scenes dissolving into each other, background never neutral, visible brush strokes, grainy aged paper. The same grammar works without a film: a monumental chai glass, a monumental thali, a monumental diya — bursting diagonally, no frames.
+- Truck-art grammar: every surface covered, every edge dressed — scalloped roof valance, windshield banner, bordered panels, tailgate slogan, arched plaque, bumper strip of pendants. Flat enamel, hard offset shadow 4px, no blur; depth from white-edged highlights and offset lettering. An eye amulet beside every main action.
+- Folk art is a system, not a filter: Madhubani (flat, line-filled, narrative), Warli (stick figures, triangles, village life), Kalamkari (hand-drawn, mythic), Pattachitra, Gond, Phad. Pick one folk system per piece and follow its line rules; do not mix Madhubani line with Warli figures.
+- Hidden-detail trick: hide a personal detail inside the pattern — initials, a date, a hashtag tucked between paisleys (mehndi), a word inside a mandala. People hunt for it; the pin gets shared for it.
+- Respect rules, non-negotiable: commission, credit and pay truck, sign and hoarding painters rather than lifting their panels. Do not put deities, Om, Khanda or Qur'anic phrases on footwear, underwear, ashtrays or toilet jokes. Laugh with the vernacular, not at the drivers, rickshaw pullers and chai sellers whose lives supply the icons.
+- Worked example — graphics, picture pin: a Diwali pin. Ivory #fff8e7 ground. One motif: the mandala. A mandala card centred (12px radius, 1px gold border, 120px mandala, vermilion core dot), diya lamps in two corners (saffron flame, gold glow), a 3-stop jewel gradient band (vermilion → saffron → gold, 12px) at the bottom. No second motif — no paisley, no truck, no peacock. The mandala repeats in the border, in the diya glow, in the gradient: one motif, three scales. Title "दिवाली" in AMS Aakash vermilion sits inside the mandala, not on top of it.
+
+### 16D. Layout — loud first, clever second
+
+- The stop comes from colour + a word you already know, not from minimalism. One huge word + one Indian reference, in the top 40% of a 1000×1500 pin, one image below it.
+- Indians do not let white space be. Every inch of visual real estate is used — signboards, panchang calendars, queues, conversations. The layout fills the frame, but with discipline: one headline, one image, one motif, one accent. Density is not randomness.
+- Hierarchy from size + saturation, not from emptiness. Biggest = most important. Most saturated = most important. The title word is biggest, the name second, the detail third.
+- No frames, scenes dissolving into each other (Bollywood poster rule), or bordered panels with plaques beside them (truck-art rule) — pick one layout grammar per piece, do not mix both.
+- Face first, when there is a face — biggest face is the subject, dead centre, eyes at camera. When there is no face, the object is the face: a monumental chai glass, a monumental thali, a monumental diya — same size rule, same centre rule.
+- Pin mechanics that never change: 1000×1500 (2:3), headline in the top 40%, nothing key in the bottom-right corner (Pinterest UI covers it), ~80px clear top and bottom, title ≤100 chars with the keyword in the first 40, one pin a day, new pins for one page a week apart.
+- The brand is the storyteller, not the seller: the pin teaches one thing and the product is inside the lesson. A pin that only sells is ignored; a pin that teaches one thing gets saved.
+- Worked example — layout, picture pin: a thali / food pin. 1000×1500. Top 40%: headline "थाली" in Rozha One, huge, saffron on Bengal red, one word only. Below it: an overhead brass thali, shot from directly above, the bowls arranged as a mandala — saffron yellows, ketchup red, emerald green, mustard gold. Nothing in the bottom-right corner. One small caption at the bottom, in Poppins: "one thali, seven tastes". The food is the colour — no cool grade, warm and saturated, steam visible. Loud, full, and disciplined: one word, one image, one motif (the mandala thali).
+
+### 16E. Mood (rasa) — feeling first
+
+- Rasa theory: art exists to produce one of nine emotional essences in its audience. Desi design chooses the feeling FIRST, then the colour, type and graphics follow it. Western design often chooses the look first; desi design chooses the rasa first.
+- Nostalgia — faded film colour, hand-painted edges, 90s comics, old Bollywood, chai, local trains. Fits: chai, childhood, city tributes, "remember this" pins. Fails when it becomes kitsch without a real memory in it.
+- Mass — face first, metallic type, saffron/gold, shake only on the drop. Fits: hero, festival, celebration. Fails on romance, on quiet subjects, on anything that needs softness.
+- Festival — full saturation, mandala/diya/marigold, density, gold glow. Fits: Diwali, Holi, Navratri, weddings, Pujo. Fails when the density has no single motif holding it together.
+- Devotion — face as darshan (beholding), gold, calm, archival detail, muted tones. Fits: jewellery, Theyyam/Chhau, temple, craft. Fails when devotion is used as decoration on a joke or a product — sacred images are not props.
+- Humour — one uncomfortable truth, drawn loud; Hinglish pun as the joke; "Sassy maasi", truck slogans, satire. Fits: everyday Indian life, chai, autos, family. Fails when the joke laughs AT the people it borrows from, instead of with them.
+- Wonder — monumental scale, gold, lion/tiger/eagle grafts, a face-to-face with something bigger. Fits: myth, epic, food as spectacle. Fails when the scale has no human anchor.
+- Calm / peace — muted tones, storybook detail, negative space used on purpose. Fits: craft, jewellery, slow mornings. Fails when calm is mistaken for empty — calm in desi design still has one motif, one colour, one word.
+- Mood decides colour and type: nostalgia = faded film + Kalam / Yatra One; mass = saffron/gold + metallic / Khand / Brahmos; festival = vermilion/saffron/gold + AMS Ganesha / Aakash; devotion = gold + muted archival + AMS Shikha / Rozha One; humour = hot pink + yellow + teal + Modak / truck lettering; wonder = gold + deep blue/black + Samarkan / 3D extruded logo; calm = muted + one gold accent + Hind / Anek Devanagari. Do not pick a mood and then a contradictory palette.
+- Worked example — mood, picture pin: a monsoon chai pin (nostalgia). Feeling first: nostalgia — monsoon rain, a cutting-chai glass, a local train window. Colour: faded film, warm cream ground, marigold + Bengal red, hand-painted edges, grain. Type: "चाय" in Kalam (handwritten, warm), small English "monsoon chai" in Poppins below. Graphics: one motif only — the chai glass, steam drawn as a hand-painted swirl. Layout: headline top 40%, chai glass below, nothing in the bottom-right. If the same pin were graded mass (metallic type, saffron flash, shake), the nostalgia would die — the mood, not the subject, is what the pin is selling.
+
+### What is NOT desi design
+
+- Muted pastel minimalism with a tiny English caption — reads as a Western pin, no desi stop.
+- A generic warm palette with no named system — "saffron + lotus + generic ethnic pattern" is flattening, not desi.
+- Two decorative Devanagari faces fighting, or broken Hindi matras, or a legacy-encoded Hindi font.
+- A filter slapped on a selfie with no cut-out, no background change, and a small caption — that is a filter, not an edit.
+- A face altered/recoloured by AI — keep the face exactly, change the world.
+- Sacred images used as decoration on jokes or products; deities, Om, Khanda or Qur'anic phrases on footwear, underwear, ashtrays, toilet jokes.
+- Laughing AT the vernacular (drivers, rickshaw pullers, chai sellers) instead of with them.
+- A clean Western one-sheet (one face, lots of empty space, tiny credits) passed off as Bollywood; a soft pastel grade on a mass subject; a mass grade shouted over a romance.
+- Five to eight equal colours; cold blue-grey grounds; white-space minimalism dressed as "Indian".
+- Copying another creator's exact layout without changing the subject, or lifting a truck/sign painter's panel without commission, credit and payment.
+
+### Section 16 test — use this before building
+
+Pick a subject that is NOT an actor and NOT a film — chai, a thali, a wedding, Diwali, a truck, a city. Then, in order:
+1. Name the rasa (feeling) first — nostalgia, mass, festival, devotion, humour, wonder, calm.
+2. Pick one colour system for that rasa (hex values written down).
+3. Pick one Devanagari display face + one clean Latin sans.
+4. Pick one motif and repeat it at three scales.
+5. Lay it out loud-first: one huge word top 40%, one image below, nothing key in the bottom-right.
+6. Check: does it still read as desi if you remove the subject? If yes, the language is working. If no, the subject was doing the work, not the language.
+
+### Section 16 checklist
+
+- [ ] Rasa named first, before any colour, type, or motif choice.
+- [ ] Colour is a named system with hex values, 60/30/10 — not a generic warm palette.
+- [ ] One Devanagari display face + one clean Latin sans; Hindi is the picture, English the caption.
+- [ ] One motif repeated at three scales, meaning named before it is placed.
+- [ ] Loud-first layout: one huge word top 40%, one image below, nothing key in the bottom-right.
+- [ ] No sacred image as a prop, no laughing AT the vernacular, no filter-only edit, no AI-altered face.
+
 ## Sources
 
 - method.ac games: type.method.ac (Kern Type), shape.method.ac (Shape Type), color.method.ac (Color Game), bezier.method.ac (Bézier Game), boolean.method.ac (Boolean Game).
@@ -902,3 +1000,4 @@ Fit the image to 1000×1500, draw a semi-transparent dark band across the bottom
 - Training logs: `~/workspace/goals/creative-design-training-for-doom/hidden_files/training-log.md`, `training-log-2.md`, `training-log-ascii.md` (deep ASCII training; source skill `~/workspace/custom-skills/ascii-art/`), `training-log-pinterest-genres.md`, and `training-log-source-image.md` (source-image-first redo, Dec 7, 16:13 IST).
 - Indian creator pins (Section 14, Dec 9, 2026): StyleKit Indian Festive; FiveElements Hindi font guides; FloraFountain art & culture influencers; Homegrown 6 illustrators; Sourav Manik Pinterest Trends 2026; Social Samosa Indian brands; Design by Curio / Stylogeny / Google Arts & Culture Bollywood posters; SheThePeople handicraft creators; HeenaStyle / Herzindagi / Manyavar mehndi. Full log: `training-log-indian-creators.md`.
 - Pin-making (Section 15, Dec 9, 2026, methods in pixxer's own words, credited, nothing copied verbatim in full): social-media-skills/pinterest-skill (15A, MIT); tylerprogramming/claude-skills pinterest-writer (15B, license not stated — check before reuse); ArnavPuri/designskills social-media-graphic (15C, MIT); varuntyagi83/content-image-suite infographic-generator (15D, Proprietary — approach only); marketersalam-ux/pin-maker-free (15E, MIT); pinforge PyPI (15F, MIT); eachlabs/skills pinterest-pin-generation (15G, paid API, license not shown); anthropics/skills canvas-design (15H); kubitt/cases-agents pin-publisher (15I).
+- Desi design language (Section 16, Dec 9, 2026): training-log-desi-design-language.md, synthesised from training-log-indian-creators.md, training-log-indian-edits.md, training-log-tfi-actor-pins.md, and pixxer §14; new research: Stylogeny Indian kitsch, Akanoodles Indian design systems, Branding in Asia "More is More", Choorma Indian design aesthetic, Indian truck art spec, Graphic Design Courses font pairing, Kreative Brain bilingual signage, Graven Reach bilingual logo.
