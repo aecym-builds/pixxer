@@ -150,6 +150,14 @@ Rules: display tracking tightens (-0.02 to -0.05em); all-caps labels always loos
 
 Worked example — moodboard for Aseem's warm linen fashion direction: Question: "Is this direction soft and handmade, or crisp and tailored?" Clusters: (1) "Colour comes from fabric, not ink" — cream linen, terracotta walls, sage accents, matte texture; (2) "One warm signal per frame" — a single terracotta accent on cream; (3) "Type is quiet" — small serif headlines, mono meta-labels, lots of white space. Anti-references: neon streetwear, glassmorphism cards, purple gradients. Spec out: properties = warm neutrals + one terracotta accent + quiet type; boundary = no neon, no gradients, no glass; open question = serif or grotesk for long-form captions.
 
+### Sourcing from curated collections — the @aredotna habit
+
+Source: @itsvicchang reel, Dec 10, 2026 ("follow and learn from them"). A moodboard starts stronger when its images come from a curated collection, not from a raw search.
+
+- **Follow collectors, not feeds.** Accounts like @aredotna collect thought-provoking images into themed sets (examples: Chattering Teeth, Martin Murphy, Amelie Barnathan). One collection is already a moodboard — study the set as a whole, not one image at a time.
+- **Steal the idea, not the image.** From each collection, write down the property it proves ("chaos held by one repeated shape", "warmth from one saturated ground") — that property goes into the moodboard cluster, the image itself does not.
+- **One collection per board.** Two collections with different logics in one board makes a pile, not a decision document. Pick the collection whose property matches the board's yes/no question.
+
 ### Section 1 checklist
 
 - [ ] One style chosen per piece: brutalist OR editorial, not both as equals (one may support the other in exactly one layer).
@@ -437,6 +445,25 @@ Sources: type.method.ac (Kern Type), shape.method.ac (Shape Type), color.method.
 ### ASCII & procedural texture matrices
 
 Density is brightness — dark = dense glyphs (@#), light = space; grain must move every frame or it reads as dirt on the lens. Grain = per-pixel hash animated by frame; chromatic aberration = R/B sampled radially offset, offset grows with distance from centre, green is reference; scanlines = sin(y·π) every 2px; vignette = 1 − dot(d,d). See Section 3 for the full luminance/ramp/dithering rules. Reference shader: `~/workspace/goals/creative-design-training-for-doom/hidden_files/templates/grain-ca-scanlines.frag` (one-pass GLSL: hash grain, radial chromatic aberration, sin scanlines, vignette).
+
+### Particle photo fields — be.of.dao Gather
+
+Source: @lorem.ipsum.designs reel, Dec 10, 2026. Gather (be.of.dao) turns a photo into thousands of tiny particles, free, in the browser — no install, no account.
+
+- **Photo in, particle field out.** Upload a photo; the tool rebuilds it as a field of particles that hold the image's shape and colours. Use it for pin backgrounds and hero images where a straight photo would be flat and a plain texture would be empty.
+- **Keep the photo's palette.** The particles carry the source's colours, so run Section 0 first — extract the Design DNA, then check the particle version still reads as that palette at 236px feed width. If the particles scatter the palette, reduce the count or tighten the field.
+- **One subject, one field.** A particle field works when the photo has one clear subject (a face, a diya, a chai glass). A busy photo becomes noise — crop tight first, same as Section 3.
+- **Motion is the point.** A still particle field is a poster; an animated one (particles drifting, gathering, dispersing) is a reel visual. Animate the field slowly — a fast scatter reads as glitch, a slow gather reads as the image forming.
+
+### Vox-style motion kit — three free sites
+
+Source: @kewin.wav reel, Dec 10, 2026 ("3 Essential Websites for Vox Style Animations"). Vox-style explainers are clean motion graphics: flat shapes, one idea per beat, type that moves with the voice. Three free sites cover the kit:
+
+- **resourceboy.com** — free textures and overlays. Use for paper grain, halftone, and subtle texture on flat vector shapes, so a flat explainer frame does not look digital-clean. Texture is a seasoning, not the dish — one texture per scene.
+- **Quick Chromatic Aberration 3 (Gumroad)** — chromatic aberration effect (R/B offset, green as reference — same math as Section 5 above). Use it sparingly on a cut or a title hit: a brief RGB split on the beat sells the impact; aberration left on for a whole scene reads as a broken export.
+- **sound-effects.bbcrewind.co.uk** — BBC Rewind free sound effects. Use for the small sounds a Vox-style piece needs: whooshes on transitions, pops on text reveals, a low thud on the drop. Sound is timed to the cut (Section 9's music map), never laid under the whole piece.
+
+Rule for the whole kit: one effect per beat. Texture + aberration + sound all at once on one beat is noise; pick the one that sells that beat and leave the other two out.
 
 ### Motion graphics & easing mathematics
 
@@ -778,6 +805,14 @@ Ramp used: `@#S08Xox+=;:-,. ` (inverted luminance, dark→light). Output: a sing
 - Output is always animated HTML (no static mode). A v2 variant with a neutral grey background exists in the same repo.
 - Prereqs: `pip install pillow rembg numpy`; Python 3.7+; ~500MB RAM; rembg model auto-downloads (~180MB).
 
+### ASCII Magic Art — a ready library of animated pieces
+
+Source: @repo.creative reel, Dec 10, 2026. ASCII Magic Art is a library of animated ASCII art — 634 pieces in 24 categories when the reel was posted (the site, ascii-magic.com, now lists 734). Repo: github.com/kailashsr38/ascii-magic-art, MIT, run with `npx ascii-magic-art`.
+
+- **Use it as a reference shelf, not a generator to copy from.** Browse the categories, pick a piece whose motion fits the pin (a slow pulse for calm, a sweep for a reveal), then rebuild the motion in pixxer's own pipeline (Section 13's 7 steps) with Aseem's source image — do not lift a piece's exact characters and call it a pin.
+- **Categories are the brief.** 24 categories means the library is organised by subject and mood; pick the category that matches the pin's rasa (Section 16E) before picking a piece.
+- **Same rules as Section 3 apply.** Polarity, luminance (BT.601), width, ramp and dithering do not change because the output is animated — the animation is a layer on top of the mapping, never a replacement for it.
+
 ### Worked example
 
 Portrait from Section 3 (120 wide, Bourke 70, Floyd–Steinberg) as an animated page: blurred pixelated background from the same photo, subject mask only on the face/hair, character grid 11×14px, pulse on the bright cheek cells, diagonal sweep every few seconds, hover ripple over the eyes. Same source, same polarity rule (Section 3) — the animation is a layer on top, not a different mapping.
@@ -1001,3 +1036,4 @@ Pick a subject that is NOT an actor and NOT a film — chai, a thali, a wedding,
 - Indian creator pins (Section 14, Dec 9, 2026): StyleKit Indian Festive; FiveElements Hindi font guides; FloraFountain art & culture influencers; Homegrown 6 illustrators; Sourav Manik Pinterest Trends 2026; Social Samosa Indian brands; Design by Curio / Stylogeny / Google Arts & Culture Bollywood posters; SheThePeople handicraft creators; HeenaStyle / Herzindagi / Manyavar mehndi. Full log: `training-log-indian-creators.md`.
 - Pin-making (Section 15, Dec 9, 2026, methods in pixxer's own words, credited, nothing copied verbatim in full): social-media-skills/pinterest-skill (15A, MIT); tylerprogramming/claude-skills pinterest-writer (15B, license not stated — check before reuse); ArnavPuri/designskills social-media-graphic (15C, MIT); varuntyagi83/content-image-suite infographic-generator (15D, Proprietary — approach only); marketersalam-ux/pin-maker-free (15E, MIT); pinforge PyPI (15F, MIT); eachlabs/skills pinterest-pin-generation (15G, paid API, license not shown); anthropics/skills canvas-design (15H); kubitt/cases-agents pin-publisher (15I).
 - Desi design language (Section 16, Dec 9, 2026): training-log-desi-design-language.md, synthesised from training-log-indian-creators.md, training-log-indian-edits.md, training-log-tfi-actor-pins.md, and pixxer §14; new research: Stylogeny Indian kitsch, Akanoodles Indian design systems, Branding in Asia "More is More", Choorma Indian design aesthetic, Indian truck art spec, Graphic Design Courses font pairing, Kreative Brain bilingual signage, Graven Reach bilingual logo.
+- Dec 10, 2026 reel additions (methods in pixxer's own words, credited, nothing copied verbatim in full): be.of.dao Gather particle-photo tool (§5, @lorem.ipsum.designs); Vox-style motion kit — resourceboy.com, Quick Chromatic Aberration 3 (Gumroad), sound-effects.bbcrewind.co.uk (§5, @kewin.wav); ASCII Magic Art, github.com/kailashsr38/ascii-magic-art, MIT (§13, @repo.creative); the @aredotna curated-collections habit (§1D, @itsvicchang).
