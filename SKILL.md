@@ -1022,6 +1022,250 @@ Pick a subject that is NOT an actor and NOT a film — chai, a thali, a wedding,
 - [ ] Loud-first layout: one huge word top 40%, one image below, nothing key in the bottom-right.
 - [ ] No sacred image as a prop, no laughing AT the vernacular, no filter-only edit, no AI-altered face.
 
+## 17. Reel ASCII code — the picture is a program
+
+Source: training-log-reel-ascii-code.md (Dec 12, 2026), after Aseem asked whether an
+ASCII poster has only `@#*`. Core rule: **`@#*` is only the short poster ramp. Reel
+ASCII is a program: field -> brightness -> ramp -> colour -> frame loop**, and the code
+visible in the reel is the proof the picture is computed live, not pasted.
+
+### 17A. Live generative ASCII
+No source image: a brightness field `brightness(x,y,t,input) -> 0..1` per character
+cell per frame. Shape by maths (ellipse/SDF distance, smoothstep edge, glow falloff),
+aspect-correct coordinates or circles become ovals. Glyph from ramp by brightness,
+polarity from Section 3 unchanged. Colour is a second channel chosen by zone (iris
+crimson, sclera white, outside near-black), not by brightness alone. Input moves a
+parameter: gaze target clamped, actual gaze lerps (`g += (t-g)*0.12`), pulse/dilate by
+`sin(t)`, blink by scaling eye height. HUD (frame, glyph count, t, fps) is part of the
+aesthetic and proves liveness. Grid is the perf knob: ~100x50 cheap, 200x100 with
+per-glyph colour/glow drops phone frames; rows = cols x 0.5 x (height/width).
+
+### 17B. Image/video-to-ASCII code
+Same mapping, field sampled from pixels: resize-to-grid by area average, BT.601/709
+luminance, ramp + per-cell colour, output ANSI terminal / canvas / `<pre>`. Video is
+the still pipeline per frame with two reel rules: smooth auto-levels over time (no
+brightness pumping) and **Bayer dither for video** (position-locked, stable) vs
+**Floyd-Steinberg for stills** (sequential error boils on video).
+
+### 17C. Animated effects
+Effects modulate the field, never replace the mapping. Pulse `sin(t+phase)`, diagonal
+shine sweep, ~0.25% flicker, touch ripple (~8 cells) + scatter (~2 cells), matrix rain
+as column state with translucent-black fade, wave by distorting lookup coordinates.
+One hero effect + one subtle. `shadowBlur` glow is the budget killer: keep it to a
+small fraction of cells on phone, or fake glow with colour/alpha.
+
+### 17D. Reel framing
+Code on screen = proof + cause/effect + editor texture + loop/comment mechanic.
+9:16 output ~58% / code ~42%, editor zoomed, short lines, filename visible, real HUD,
+no cuts, periodic time so last frame = first frame. Output bigger than code; code that
+needs scrolling fails the format even if the program works.
+
+### 17E. AntiGem / phone route
+Best: single-file HTML/JS canvas, 90-130 cols, DPR cap 2, ~30fps, auto-degrade grid/
+glow, touch native. Second: Python ANSI in Termux/AntiGem, 80-110 cols, cursor-home
+repaint one write (never clear-screen strobe). Heavy work pre-rendered to frames/MP4.
+Does not transfer as-is: pygame window (no display), OpenCV webcam live, rembg per
+frame, curses truecolour. Porting rule: keep field maths/ramp/zones/HUD, replace
+drawing + input.
+
+### Section 17 checklist
+- [ ] Ramp named as a choice, not the art form; polarity/aspect/luminance from Section 3.
+- [ ] Field source stated: maths, pixels, or column state.
+- [ ] One hero effect + one subtle; glow budgeted.
+- [ ] Bayer for video, Floyd-Steinberg for stills.
+- [ ] Reel frame output > code, seamless loop, real HUD; phone route stated.
+
+## 18. Design keywords AI understands — name the keyword + its tells
+
+Source: @ux.rao reel "Design Keywords even AI Understands" (Dec 10, 2026),
+training-log-design-keywords.md. Cross-keyword rules first: **name the keyword + its
+tells** (keyword alone drifts); **one keyword per pin** (two effects fight, one is a
+style); source-image-first still applies — keyword must suit the image DNA (riso wants
+flat loud colour, infrared wants foliage, topographic wants terrain, fish-eye wants one
+centre subject, emboss/deboss want quiet luxury). Type stays flat/readable for CRT,
+fish-eye, dithering; type IS the effect for riso, emboss, deboss. Desi test: keyword
+survives a desi subject (marigolds in riso, banyan in infrared, Ghats in topographic,
+sitar in wireframe, local train in fish-eye) or it is only named, not learned.
+
+### 18A. Risograph
+Tells: 2-3 loud spot inks only (fluorescent pink/bright blue/yellow), layers slightly
+misregistered with coloured edge fringes, inks multiply into a third colour, heavy paper
+grain/mottled coverage, halftone-dot shading never smooth gradient, bold simple shapes,
+warm off-white paper. Prompt: "risograph print, exactly three spot inks fluorescent
+pink, bright blue and yellow, misregistered layers, coloured fringes, paper grain,
+mottled ink, overlapping inks making darker third colour, bold shapes, halftone shading,
+chunky sans knocked out of solid ink". Fits posters/zines/festival/editorial; desi
+festival palettes already are 2-3 loud inks. Fails photographic accuracy, smooth skin,
+>3 colours, tiny type, clean corporate. Grain overlay on clean flat design is not riso.
+
+### 18B. Dithering
+Tells: two palette colours patterned so eye reads a third. Bayer/ordered = fixed 4x4/8x8
+threshold matrix, regular cross-hatch, 8/16-bit, frame-stable. Floyd-Steinberg = error
+diffusion 7/16,3/16,5/16,1/16, irregular grain, smoothest tones. Prompt: "ordered Bayer
+dithering, 4x4 matrix, checkerboard cross-hatch, limited palette of 4 colours, retro
+16-bit, dithered gradient sky" or "Floyd-Steinberg dithering, irregular grain, smooth
+tonal transitions, limited palette". Name matrix + palette size; "pixelated" gives blocks.
+Fits pixel/retro/gradient texture. Fails small sprites, FS animation shimmer (Bayer safe),
+photoreal skin. Dither only between neighbouring palette colours.
+
+### 18C. CRT Distortion
+Tells stacked: scanlines every 2-4px, RGB subpixel mask, phosphor bloom, barrel
+curvature, vignette, chromatic aberration 1-2px, grain/flicker. 4-5 subtle defects
+convince; one alone is a filter. Prompt: "CRT distortion, scanlines every 3 pixels,
+barrel curvature bulging glass, chromatic aberration red/blue fringing 2px, phosphor
+bloom, dark vignette, subtle grain, retro 90s television". Name >=3 defects. Text RGB
+split <5px headings only. Fits retro gaming/90s nostalgia/VHS Bollywood re-grade. Fails
+clean editorial/luxury/small legibility; all max reads broken screen.
+
+### 18D. Infrared Photography
+Tells: false-colour Aerochrome — green foliage magenta/crimson, sky/water deep indigo/
+black, porcelain skin; mono Wood effect foliage pale white. Needs foliage or nothing
+flips. Prompt: "false-colour infrared photography, Kodak Aerochrome, green foliage vivid
+magenta/crimson, deep indigo sky, dark water, porcelain skin, surreal alien landscape".
+Name Aerochrome + swap; "infrared" alone gives red filter. Variants classic/pastel/muted/
+mono. Fits nature/travel/dream editorial; desi monsoon/Kerala/banyan green-to-pink.
+Fails foliage-free cities, portraits uncanny, food, true colour. Pink-vs-dark contrast
+is the image; never wash everything pink.
+
+### 18E. Embossing
+Tells: raised relief, same colour as ground, 1px light/dark shadow pair, one light
+direction, blind emboss no ink vs registered ink+relief, tactile quiet premium on
+cotton/leather/wax. Prompt: "embossed lettering, raised relief, same colour as
+background, highlight top edge shadow bottom edge, single light, blind emboss, premium
+letterpress, textured cotton paper". Name raised + shadow pair; "3D text" gives plastic
+bevel. Fits luxury/wedding/book/monogram; desi initials blind-embossed gold on maroon.
+Fails loud/thumbnail (needs raking light), small type, busy ground.
+
+### 18F. Debossing
+Tells: pressed INTO surface, recessed, shadow pooled inside strokes, same colour ground,
+subtler/calmer than emboss, finer detail survives, thick paper/cloth/leather; letterpress
+= deboss with ink, blind deboss impression alone; light reversed (shadow top, highlight
+bottom). Prompt: "debossed typography, recessed pressed into surface, sunken impression,
+same colour as background, soft shadow inside letters, blind deboss, NOT embossed,
+letters sink into paper, luxury book cover". Models confuse direction — state it.
+Large serif/bold sans short text. Fits book/luxury/stationery/minimal editorial; pair
+emboss motif + deboss title. Fails thumbnail/loud festival/thin paper; never both on
+same word, they cancel.
+
+### 18G. Wireframe Render
+Tells: 3D object edges only, topology lines following folds/joints/architecture, hidden
+edges dashed/omitted, viewport-still form; variants pure lines, clay+wire overlay,
+glowing neon wire. Line weight hierarchy outline heavy inner light. Prompt: "wireframe
+render, topology mesh lines following form, 3D viewport still, clean edges, no shaded
+faces, dark background, glowing cyan lines" or clay overlay variant. Name what lines
+follow + faces shaded/absent; alone gives blueprint grid. Fits tech/sci-fi/concept/
+product breakdown; desi gopuram/sitar heritage-technical contrast. Fails warm emotion,
+photoreal, faces mask-like, busy mesh noise — one object one ground.
+
+### 18H. Topographic Lines
+Tells: contour lines equal elevation, dense steep/open flat, every 5th index contour
+heavier, one colour contrasting ground, optional 2-3 elevation tints (7 = weather map).
+Terrain shape matters: massif rings, coastline calm sea + piled edge, canyon parallel
+walls empty cut. Prompt: "topographic contour lines, equal elevation, concentric rings
+around peak, dense steep slopes, open flat, every fifth line heavier index contour,
+white lines deep blue, survey map". Name terrain + interval; alone gives random waves.
+Fits travel/outdoor/wallpaper/packaging; desi Ghats/Himalayas/Konkan-Kerala coast.
+Fails invented structureless terrain, many colours, one weight, busy type over lines —
+type in calm empty field.
+
+### 18I. Fish-eye Distortion
+Tells: ultra-wide ~170-180deg, barrel distortion edges bend outward, bulging spherical
+centre, curved horizon, near subject huge, edges stretched/soft vignette/fringing;
+full-frame vs circular. Strength dial subtle curve to extreme sphere. Prompt: "fish-eye
+distortion, ultra-wide 180 degree lens, barrel distortion, straight lines bending
+outward edges, bulging spherical centre, subject close exaggerated, curved horizon,
+skate video". Name strength + centre subject; centre readable edges bend. Fits skate/
+action/interior/landscape/music video; desi local-train doorway centre. Fails edge faces
+uncanny, straight architecture, luxury joke bend, bent headline — keep type flat.
+
+### Section 18 checklist
+- [ ] One keyword only, tells named in prompt, source DNA suits it.
+- [ ] Type flat or type-as-effect, per keyword, stated.
+- [ ] Failure mode checked at thumbnail size.
+- [ ] Desi subject test passed, not just keyword named.
+
+## 19. Creative-coding reel code — live code, visible proof
+
+Source: training-log-creative-coding-reels.md (Dec 12, 2026). Same grammar as Section
+17 beyond ASCII: hook finished visual, code visible as proof, turn one knob/parameter
+live, settled/loop frame doubles as pin still. Phone default single-file HTML canvas/
+WebGL, DPR capped, Pointer Events + `touch-action:none`, idle motion carries reel
+(no hover, finger occludes), seed everything liked, pre-render per-pixel heavy work,
+export deterministic final size. Subject readable at thumbnail before any effect.
+
+### 19A. Particles (Gather-type)
+Photo -> particles -> scatter -> reform. Sample once: downscale offscreen (averages
+colour), `getImageData` once never per frame, stride derived from target count, skip
+transparent/background, particle = home/pos/velocity/RGB, sort by quantised colour to
+batch `fillStyle`. Physics: spring home stiffness 0.03-0.09, pointer repulsion radius
+80-120px falloff `(1-dist/radius)^2`, damping ~0.85, one overshoot settle. Render
+squares `fillRect` not arcs, no shadowBlur; WebGL Points one draw call past ~10k.
+Phone Canvas ~2,500 start / ~4,500 ceiling, DPR 1.5. Photo in via file picker object
+URL or data URL; remote URL CORS-taints canvas. Fails busy/low-contrast source (density
+cannot rescue), undamped jelly, 120Hz double-speed, resize homes, scroll hijack, moire.
+
+### 19B. Shaders / GLSL
+Fullscreen quad/triangle, fragment shader computes every pixel; vertex passthrough.
+Uniforms uTime/uRes/uPtr/uTex/knobs are host contract. Aspect-corrected centred coords,
+hash->value noise->fbm, SDF shapes smoothstep edge + exp rim glow, liquid domain warp
+(fbm displaced by fbm, time inside warp flows not slides; warp texture UVs melts photo).
+Post order: warp, CA during sampling radial centre-clean, scanlines anchored
+`gl_FragCoord.y`, grain hash reseeded (animated) or fixed (print, hides banding),
+vignette. Texture CLAMP_TO_EDGE+LINEAR or NPOT black WebGL1. Phone: render scale
+0.6-0.75 DPR cap ~1.5, mediump + wrap time, downgrade fbm octaves/CA taps/scale,
+locked 30fps beats stutter, thermal sustained test. Fails stretched shapes, native-res
+fill death, mediump grain blocks, UV scanline moire, CA anaglyph, warp mush, pointer
+Y unflipped, code too long for camera.
+
+### 19C. p5 / canvas generative
+setup once, draw loop; rule + seed, seed = reproducible sibling. Noise coherent
+randomness scaled coords, time as third dimension; flow field angle grid or direct
+sample, `noise*TWO_PI*2` curls, scale is zoom. Agents damped velocity segments, fade
+alpha trails (most sensitive number) vs accumulate plotter mode, staggered lifespan.
+Kinetic type per-letter home: sine bob phase wave + spring stiffness 0.03-0.06 damping
+0.8-0.9; textToPoints low sampleFactor phone. Plotter freeze record polylines export
+SVG paths by pen, contours/hatching density=tone, stroke only simplify points.
+Plain canvas inline offline default; p5 CDN only textToPoints/WEBGL/plotSvg pinned
+version. Phone particles 400-900 direct, batched stroke, DPR cap 2/1.5, no allocation
+in loop, delta-time 120Hz, measure text/wait fonts. Fails Math.random confetti, noise
+scale, fade saturation, spring explode/crawl, CDN blank offline.
+
+### 19D. Glitch / pixel-sort (datamosh is different)
+Clean hold -> hit on beat 2-8 frames -> decay -> clean return; glitch punctuation not
+sentence, show amount/threshold/seed parameter one readable line. **True datamosh =
+codec I/P-frame manipulation** (delete I-frame, motion vectors drag previous pixels,
+unpredictable, upload may erase, offline then re-encode); simulated glitch = decoded
+pixels canvas/shader, controllable seedable phone default. Keep terms separate.
+Loop: clean buffer -> derive amount frame -> clean at 0, never cumulative unless smear
+time-boxed. RGB split R/G/B offsets edge fringe; slice bands seeded wrap overflow;
+pixel-sort intervals key in [lo,hi] breaks stay put outlines survive highlights melt,
+hi protects text/sun; block corruption grid-aligned; scanlines low alpha fade clean.
+Stack sort melt -> slices beat -> RGB -> scanlines, one hero + accent. Phone work
+540x960 upscale export, read pixels once, pre-render sort steps cache animate slices
+live, deterministic export not screen-record. Flash safety: <=3 flashes/sec WCAG,
+displacement safer than inversion/strobe, no saturated-red strobe, warn if intense.
+Fails hidden subject, no clean reference, off-beat, unseeded, preset constant intensity.
+
+### 19E. Halftone / dither / risograph code
+Connects Section 18A/18B as code. Reel proof: finished print -> split ink plates ->
+live cell/angle/misregistration drag -> 400% dot/rosette zoom -> solid title snap back.
+Halftone cell-average coverage, radius sqrt(coverage)*cell*0.62 area tracks tone,
+rotated grid angles C15/M75/Y0/K45 or riso 15/75/45 coarse visible dots. Bayer matrix
+threshold temporally stable video crosshatch; Floyd-Steinberg error diffusion organic
+stills, boils video, float buffer serpentine. Riso choose 2-3 spot inks first, coverage
+plate per ink, screen each own angle/grain, type solid channel, multiply warm off-white
+paper (fails dark), misregistration consistent-direction 1-4px, per-plate seed/patchy
+solids ~80%, overprint vs knockout. Phone still 1000x1500 fine; animate pre-rendered
+plate offsets only or WebGL, crossfade cell sizes; print final size scale cell, PNG
+lossless, video dither cell >=3-4px. Fails moire same angle, linear radius mud, dots
+fine/coarse, pure white/black, FS boil, two-ink skin mud, same grain fake, halftoned text.
+
+### Section 19 checklist
+- [ ] One hero effect/knob, clean/settled reference, loop = pin still.
+- [ ] Seed, budgets, DPR, touch, pre-render/export route stated for phone.
+- [ ] Code visible proof readable, output bigger than code.
+- [ ] Subject thumbnail-readable; flash safety checked for glitch.
+
 ## Sources
 
 - method.ac games: type.method.ac (Kern Type), shape.method.ac (Shape Type), color.method.ac (Color Game), bezier.method.ac (Bézier Game), boolean.method.ac (Boolean Game).
@@ -1037,3 +1281,6 @@ Pick a subject that is NOT an actor and NOT a film — chai, a thali, a wedding,
 - Pin-making (Section 15, Dec 9, 2026, methods in pixxer's own words, credited, nothing copied verbatim in full): social-media-skills/pinterest-skill (15A, MIT); tylerprogramming/claude-skills pinterest-writer (15B, license not stated — check before reuse); ArnavPuri/designskills social-media-graphic (15C, MIT); varuntyagi83/content-image-suite infographic-generator (15D, Proprietary — approach only); marketersalam-ux/pin-maker-free (15E, MIT); pinforge PyPI (15F, MIT); eachlabs/skills pinterest-pin-generation (15G, paid API, license not shown); anthropics/skills canvas-design (15H); kubitt/cases-agents pin-publisher (15I).
 - Desi design language (Section 16, Dec 9, 2026): training-log-desi-design-language.md, synthesised from training-log-indian-creators.md, training-log-indian-edits.md, training-log-tfi-actor-pins.md, and pixxer §14; new research: Stylogeny Indian kitsch, Akanoodles Indian design systems, Branding in Asia "More is More", Choorma Indian design aesthetic, Indian truck art spec, Graphic Design Courses font pairing, Kreative Brain bilingual signage, Graven Reach bilingual logo.
 - Dec 10, 2026 reel additions (methods in pixxer's own words, credited, nothing copied verbatim in full): be.of.dao Gather particle-photo tool (§5, @lorem.ipsum.designs); Vox-style motion kit — resourceboy.com, Quick Chromatic Aberration 3 (Gumroad), sound-effects.bbcrewind.co.uk (§5, @kewin.wav); ASCII Magic Art, github.com/kailashsr38/ascii-magic-art, MIT (§13, @repo.creative); the @aredotna curated-collections habit (§1D, @itsvicchang).
+- Reel ASCII code (Section 17, Dec 12, 2026): training-log-reel-ascii-code.md; @heidi.ascii "Ascii Crimson Eye" reel 65 (pattern learned, code not copied); SDF/field, terminal repaint, curses sources cited in log.
+- Design keywords (Section 18, Dec 10-12, 2026): @ux.rao reel "Design Keywords even AI Understands" (9 keywords in order); training-log-design-keywords.md with per-keyword sources.
+- Creative-coding reel code (Section 19, Dec 12, 2026): training-log-creative-coding-reels.md; particle/Gather, Book of Shaders/WebGL precision, p5.js noise/flow/kinetic/plotSvg, pixel-sort/datamosh/WCAG flash, halftone/Bayer/Floyd-Steinberg/risograph sources cited per area in log. Original skeletons syntax-checked node --check; GLSL uncompiled.
